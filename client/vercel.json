@@ -5,6 +5,16 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/web-design",
+      "destination": "https://www.agrmultimedia.com/webdesign-seo",
+      "permanent": true
+    },
+    {
+      "source": "/web-design/",
+      "destination": "https://www.agrmultimedia.com/webdesign-seo",
+      "permanent": true
+    },
+    {
       "source": "/demo-reinigung",
       "destination": "/portfolio",
       "permanent": true

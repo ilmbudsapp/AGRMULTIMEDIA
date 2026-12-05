@@ -56,7 +56,7 @@ export function SrBody() {
         i estetiku i tehničku stabilnost.
       </p>
       <p className="mb-6 text-[0.9375rem] leading-relaxed text-white/80">
-        Ovaj tekst objašnjava kako radimo <L href="/web-design">web dizajn</L>, <L href="/graphic-design">grafički dizajn</L>{" "}
+        Ovaj tekst objašnjava kako radimo <L href="/webdesign-seo">web dizajn</L>, <L href="/graphic-design">grafički dizajn</L>{" "}
         i <L href="/ai-content-creation">AI podršku</L>. Za ceo spektar usluga idite na <L href="/services">stranicu usluga</L>.
         Tim opisujemo na <L href="/about">O nama</L>. Za lične podatke važi <L href="/privacy-policy">Politika privatnosti</L>.
         Za pristupačnost koristimo{" "}
@@ -195,7 +195,7 @@ export function EnBody() {
         performance and clear messaging.
       </p>
       <p className="mb-6 text-[0.9375rem] leading-relaxed text-white/80">
-        This guide explains how we deliver <L href="/web-design">web design</L>, <L href="/graphic-design">graphic design</L>,
+        This guide explains how we deliver <L href="/webdesign-seo">web design</L>, <L href="/graphic-design">graphic design</L>,
         and <L href="/ai-content-creation">AI-assisted workflows</L>. Services live on <L href="/services">services</L>.
         Background sits on <L href="/about">about</L>. Data handling is in the <L href="/privacy-policy">privacy policy</L>.
         For accessibility we cite{" "}
@@ -333,7 +333,7 @@ export function DeBody() {
         Botschaft tragen.
       </p>
       <p className="mb-6 text-[0.9375rem] leading-relaxed text-white/80">
-        Hier beschreiben wir <L href="/web-design">Webdesign</L>, <L href="/graphic-design">Grafik und Branding</L> und{" "}
+        Hier beschreiben wir <L href="/webdesign-seo">Webdesign</L>, <L href="/graphic-design">Grafik und Branding</L> und{" "}
         <L href="/ai-content-creation">KI-Abläufe</L>. Überblick unter <L href="/services">Leistungen</L>. Teaminfos unter{" "}
         <L href="/about">Über uns</L>. Datenschutz in der <L href="/privacy-policy">Privacy Policy</L>.
       </p>
@@ -453,7 +453,7 @@ export function ItBody() {
         messaggio.
       </p>
       <p className="mb-6 text-[0.9375rem] leading-relaxed text-white/80">
-        Questa guida copre <L href="/web-design">web design</L>, <L href="/graphic-design">grafica e branding</L>,{" "}
+        Questa guida copre <L href="/webdesign-seo">web design</L>, <L href="/graphic-design">grafica e branding</L>,{" "}
         <L href="/ai-content-creation">flussi AI</L>. Servizi su <L href="/services">servizi</L>. Team su{" "}
         <L href="/about">chi siamo</L>. Privacy nella <L href="/privacy-policy">privacy policy</L>.
       </p>
@@ -572,7 +572,7 @@ export function AlBody() {
         performancën dhe mesazhin.
       </p>
       <p className="mb-6 text-[0.9375rem] leading-relaxed text-white/80">
-        Kjo faqe shpjegon <L href="/web-design">web dizajn</L>, <L href="/graphic-design">grafikë dhe branding</L>, dhe{" "}
+        Kjo faqe shpjegon <L href="/webdesign-seo">web dizajn</L>, <L href="/graphic-design">grafikë dhe branding</L>, dhe{" "}
         <L href="/ai-content-creation">rrjedha me AI</L>. Shërbimet: <L href="/services">shërbimet</L>. Rreth nesh:{" "}
         <L href="/about">rreth nesh</L>. Privatësia: <L href="/privacy-policy">politika e privatësisë</L>.
       </p>

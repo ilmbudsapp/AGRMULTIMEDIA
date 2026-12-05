@@ -25,7 +25,7 @@ const servicesByLang: Record<ServiceLang, ServiceCard[]> = {
       title: "Web Design and SEO for Small Businesses",
       description:
         "Mobile-first websites with on-page SEO, optimized structure, and fast loading setup for better visibility.",
-      href: "/web-design",
+      href: "/webdesign-seo",
     },
     {
       title: "Custom Application Design for Businesses",
@@ -51,7 +51,7 @@ const servicesByLang: Record<ServiceLang, ServiceCard[]> = {
       title: "Webdesign und SEO für kleine Unternehmen",
       description:
         "Mobile-first-Websites mit On-Page-SEO, klarer Struktur und schnellen Ladezeiten für bessere Sichtbarkeit.",
-      href: "/web-design",
+      href: "/webdesign-seo",
     },
     {
       title: "Individuelle App-Entwicklung für Unternehmen",
@@ -77,7 +77,7 @@ const servicesByLang: Record<ServiceLang, ServiceCard[]> = {
       title: "Web design e SEO per piccole imprese",
       description:
         "Siti mobile-first con SEO on-page, struttura ottimizzata e caricamento veloce per maggiore visibilità.",
-      href: "/web-design",
+      href: "/webdesign-seo",
     },
     {
       title: "Applicazioni su misura per le imprese",
@@ -103,7 +103,7 @@ const servicesByLang: Record<ServiceLang, ServiceCard[]> = {
       title: "Veb dizajn i SEO za mala preduzeća",
       description:
         "Sajtovi mobile-first sa on-page SEO, optimizovanom strukturom i brzim učitavanjem radi bolje vidljivosti.",
-      href: "/web-design",
+      href: "/webdesign-seo",
     },
     {
       title: "Prilagođene aplikacije za preduzeća",
@@ -129,7 +129,7 @@ const servicesByLang: Record<ServiceLang, ServiceCard[]> = {
       title: "Dizajn ueb-i dhe SEO për biznese të vogla",
       description:
         "Faqe mobile-first me SEO në faqe, strukturë të optimizuar dhe ngarkim të shpejtë për dukshmëri më të mirë.",
-      href: "/web-design",
+      href: "/webdesign-seo",
     },
     {
       title: "Aplikacione të personalizuara për bizneset",

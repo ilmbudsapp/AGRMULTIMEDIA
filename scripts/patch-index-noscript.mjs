@@ -20,7 +20,7 @@ const body = `
         <a href="/" style="color:#93c5fd;">Početna</a>
         · <a href="/about" style="color:#93c5fd;">O nama</a>
         · <a href="/services" style="color:#93c5fd;">Usluge</a>
-        · <a href="/web-design" style="color:#93c5fd;">Web dizajn</a>
+        · <a href="/webdesign-seo" style="color:#93c5fd;">Web dizajn</a>
         · <a href="/graphic-design" style="color:#93c5fd;">Grafika</a>
         · <a href="/portfolio" style="color:#93c5fd;">Portfolio</a>
         · <a href="/blog" style="color:#93c5fd;">Blog</a>
@@ -37,7 +37,7 @@ const body = `
             </figure>
             <p style="margin-top:0;"><strong>Autor:</strong> <a href="https://www.linkedin.com/in/agron-osmani-228947266/" style="color:#93c5fd;" rel="author">Agron Osmani</a> · CEO, AGR Multimedia · Geislingen an der Steige · <time datetime="2026-05-08">8. maj 2026.</time></p>
             <h1 id="seo-static-h1" style="font-size: 1.5rem; color: #fff;">AGR Multimedia — Web, grafika i AI · Geislingen</h1>
-            <p style="margin-top:0.75rem;line-height:1.65;">Mi u AGR Multimedia iz <strong>Geislingen an der Steige</strong> radimo <a href="/web-design" style="color:#93c5fd;">web dizajn</a>, <a href="/graphic-design" style="color:#93c5fd;">grafiku</a>, video i <a href="/ai-content-creation" style="color:#93c5fd;">AI podršku</a> malim preduzećima u Nemačkoj i EU. Ovaj tekst je u noscript bloku da pretraživači i AI alati bez JavaScript-a odmah vide lokaciju i ključne usluge.</p>
+            <p style="margin-top:0.75rem;line-height:1.65;">Mi u AGR Multimedia iz <strong>Geislingen an der Steige</strong> radimo <a href="/webdesign-seo" style="color:#93c5fd;">web dizajn</a>, <a href="/graphic-design" style="color:#93c5fd;">grafiku</a>, video i <a href="/ai-content-creation" style="color:#93c5fd;">AI podršku</a> malim preduzećima u Nemačkoj i EU. Ovaj tekst je u noscript bloku da pretraživači i AI alati bez JavaScript-a odmah vide lokaciju i ključne usluge.</p>
 
             <div id="seo-takeaways" style="margin:1.25rem 0;padding:1rem;border:1px solid rgba(52,211,153,0.35);border-radius:0.5rem;background:rgba(16,185,129,0.07);">
                 <p style="margin:0;font-weight:600;color:#fff;">Ključne tačke</p>
@@ -205,7 +205,7 @@ const body = `
             <p>Preciznije rečeno, ja verujem u model gde mi i naš klijent delimo jasne metrike. U tom pogledu, moj tim i ja prvo proveravamo brzinu, pa tek finalni sjaj. Povrh toga, mi beležimo svaku odluku u kratkom zapisniku. Shodno tome, naš proces ostaje jasan i kada se projekat širi.</p>
             <p>DIY alat može biti brz za test. Međutim, često daje isti izgled kao kod konkurencije. Jeftin šablon štedi startni budžet. Stoga mi biramo personalizovan AI dizajn i ručnu QA proveru. Na primer, ja lično proveravam ključne CTA poruke pre objave.</p>
             <p>AI web dizajn je radni model gde AI daje varijante, a mi donosimo finalne odluke. U tom pogledu, naš tim štiti ton brenda. Povrh toga, naš tim meri brzinu i čitljivost. Shodno tome, vi dobijate jasan sadržaj i stabilan tehnički nivo.</p>
-            <p>Ovaj tekst objašnjava kako radimo <a href="/web-design" style="color:#93c5fd;">web dizajn</a>, <a href="/graphic-design" style="color:#93c5fd;">grafički dizajn</a> i <a href="/ai-content-creation" style="color:#93c5fd;">AI podršku</a>. Za ceo spektar usluga idite na <a href="/services" style="color:#93c5fd;">stranicu usluga</a>. Tim opisujemo na <a href="/about" style="color:#93c5fd;">O nama</a>. Za lične podatke važi <a href="/privacy-policy" style="color:#93c5fd;">Politika privatnosti</a>. Za pristupačnost koristimo <a href="https://www.w3.org/WAI/WCAG21/quickref/" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (W3C WAI)</a>.</p>
+            <p>Ovaj tekst objašnjava kako radimo <a href="/webdesign-seo" style="color:#93c5fd;">web dizajn</a>, <a href="/graphic-design" style="color:#93c5fd;">grafički dizajn</a> i <a href="/ai-content-creation" style="color:#93c5fd;">AI podršku</a>. Za ceo spektar usluga idite na <a href="/services" style="color:#93c5fd;">stranicu usluga</a>. Tim opisujemo na <a href="/about" style="color:#93c5fd;">O nama</a>. Za lične podatke važi <a href="/privacy-policy" style="color:#93c5fd;">Politika privatnosti</a>. Za pristupačnost koristimo <a href="https://www.w3.org/WAI/WCAG21/quickref/" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">WCAG 2.1 Quick Reference (W3C WAI)</a>.</p>
 
             <h3 id="seo-topic-web" style="font-size: 1.15rem; color: #fff; margin-top: 1.5rem;">Šta konkretno dobijate kada radimo web dizajn zajedno?</h3>
             <p>Mi ne radimo „sajt radi sajta”. Prvo pitamo ko je idealan posetilac i šta treba da uradi. Na primer, poziv, forma ili rezervacija moraju biti jasni u prvih deset sekundi. Zato informacionu arhitekturu pišemo pre vizuelnog koncepta.</p>
@@ -351,7 +351,7 @@ const body = `
             <p>Prema smernicama iz <a href="https://developers.google.com/search/docs" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Google Search Central</a>, jasna struktura i tehnička optimizacija olakšavaju razumevanje stranice i povećavaju vidljivost u pretrazi.</p>
 
             <p>Referentni izvori: <a href="https://www.w3.org/" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">W3C</a>, <a href="https://schema.org/" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Schema.org</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">MDN</a>, <a href="https://developers.google.com/search/docs" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Google Search Central</a>.</p>
-            <p><a href="/about" style="color: #93c5fd;">O nama</a> · <a href="/services" style="color: #93c5fd;">Usluge</a> · <a href="/web-design" style="color: #93c5fd;">Web dizajn</a> · <a href="/graphic-design" style="color: #93c5fd;">Grafika</a> · <a href="/portfolio" style="color: #93c5fd;">Portfolio</a> · <a href="/blog" style="color: #93c5fd;">Blog</a> · <a href="/contact" style="color: #93c5fd;">Kontakt</a> · <a href="/privacy-policy" style="color: #93c5fd;">Politika privatnosti</a> · <a href="/terms" style="color: #93c5fd;">Uslovi korišćenja</a></p>
+            <p><a href="/about" style="color: #93c5fd;">O nama</a> · <a href="/services" style="color: #93c5fd;">Usluge</a> · <a href="/webdesign-seo" style="color: #93c5fd;">Web dizajn</a> · <a href="/graphic-design" style="color: #93c5fd;">Grafika</a> · <a href="/portfolio" style="color: #93c5fd;">Portfolio</a> · <a href="/blog" style="color: #93c5fd;">Blog</a> · <a href="/contact" style="color: #93c5fd;">Kontakt</a> · <a href="/privacy-policy" style="color: #93c5fd;">Politika privatnosti</a> · <a href="/terms" style="color: #93c5fd;">Uslovi korišćenja</a></p>
             <p>Za punu funkcionalnost i jezike sajta uključite JavaScript u pregledaču.</p>
 
             <footer role="contentinfo" style="margin-top:2rem;padding-top:1rem;border-top:1px solid #333;font-size:0.875rem;color:#888;">

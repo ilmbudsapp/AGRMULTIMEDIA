@@ -337,7 +337,7 @@ write(
       framework: "nextjs",
       redirects: [
         { source: "/contact", destination: "/kontakt", permanent: true },
-        { source: "/web-design", destination: "/webdesign-seo", permanent: true },
+        { source: "/web-design", destination: "https://www.agrmultimedia.com/webdesign-seo", permanent: true },
         { source: "/video-production", destination: "/videoproduktion", permanent: true },
         { source: "/demo-reinigung", destination: "/portfolio", permanent: true },
         { source: "/demo/berisha", destination: "/portfolio", permanent: true },
