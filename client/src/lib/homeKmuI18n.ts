@@ -13,7 +13,7 @@ export type HomeKmuCopy = {
   serviceLinks: {
     title: string;
     intro: string;
-    items: { title: string; description: string; href: string }[];
+    items: { title: string; description: string; href: string; linkLabel?: string }[];
   };
   portfolio: {
     title: string;
@@ -104,6 +104,7 @@ const de: HomeKmuCopy = {
         title: "Webdesign & Webentwicklung",
         description: "Business-Websites für Handwerk und KMU in Geislingen an der Steige — mobil, schnell, auf Anfragen ausgelegt.",
         href: "/webdesign-geislingen-an-der-steige",
+        linkLabel: "Webdesign in Geislingen an der Steige",
       },
       {
         title: "SEO, GEO & AEO",
@@ -305,6 +306,7 @@ const en: HomeKmuCopy = {
         title: "Web design & development",
         description: "Business websites for trades and SMEs in Geislingen an der Steige — mobile-first, fast, built to convert.",
         href: "/webdesign-geislingen-an-der-steige",
+        linkLabel: "Web design in Geislingen an der Steige",
       },
       {
         title: "SEO, GEO & AEO",

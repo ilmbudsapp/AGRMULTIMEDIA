@@ -1,6 +1,20 @@
 export const WEBDESIGN_LANDING_H1 =
   "Webdesign Geislingen an der Steige — professionelle Websites für lokale Unternehmen";
 
+export const WEBDESIGN_LANDING_INTRO =
+  "Für Handwerksbetriebe, Dienstleister und kleine Firmen in Geislingen an der Steige. Sie bekommen eine individuelle Business-Website, eine Version fürs Smartphone und die Grundlagen für lokales SEO — und können direkt ein Angebot anfragen.";
+
+export const WEBDESIGN_LANDING_REFERENCE = {
+  id: "referenz-rl-gartenservice",
+  title: "Referenz: RL Gartenservice",
+  need: "RL Gartenservice brauchte einen klaren Auftritt für Gartenpflege, Gartenbau, Hausmeisterservice und Bodenbelag in Gersthofen und Augsburg. Kunden sollten Leistungen, Einsatzgebiet und einen direkten Kontaktweg sofort finden.",
+  done: "Umgesetzt ist eine mehrseitige Business-Website: eigene Seiten für die Leistungen, eine Galerie, Kontakt sowie Impressum und Datenschutz. Die Seite ist auf dem Smartphone nutzbar und für die lokale Suche aufgebaut — Leistungen, Einsatzgebiet und Kontaktdaten sind klar zugeordnet.",
+  image: "/portfolio/referenzen/00-rl-gartenservice.webp",
+  imageAlt: "RL Gartenservice — Business-Website für Gartenpflege in Gersthofen und Augsburg",
+  liveHref: "https://www.rl-gartenservice.de/",
+  liveLabel: "Referenz ansehen",
+};
+
 export type WebdesignLandingSection = {
   id: string;
   title: string;
@@ -16,10 +30,23 @@ export type WebdesignLandingFaqItem = {
 export const WEBDESIGN_LANDING_SECTIONS: WebdesignLandingSection[] = [
   {
     id: "webdesign-geislingen-einleitung",
-    title: "Professionelles Webdesign in Geislingen an der Steige",
+    title: "Webdesign in Geislingen an der Steige für lokale Firmen",
     paragraphs: [
-      "Eine Website ist heute oft der erste Kontaktpunkt zwischen Ihrem Unternehmen und potenziellen Kunden. In Geislingen an der Steige entscheiden viele Menschen noch am Smartphone, ob sie anrufen, eine Anfrage senden oder zum nächsten Anbieter wechseln. Genau deshalb lohnt sich professionelles Webdesign: Es vermittelt Vertrauen, erklärt Ihre Leistungen verständlich und führt Besucher ohne Umwege zum Kontakt.",
-      "Als lokaler Anbieter kenne ich die Erwartungen in der Region — von Handwerksbetrieben über Dienstleister bis zu kleinen Familienunternehmen. Statt einer anonymen Agentur-Lösung erhalten Sie eine Website, die zu Ihrem Betrieb passt: klar strukturiert, schnell ladend und so aufgebaut, dass Google Ihre Seiten sinnvoll einordnen kann. Das ist kein Luxus, sondern die Grundlage für mehr Anfragen im Alltag.",
+      "Die Leistung ist für Inhaber in Geislingen an der Steige, die online zeigen wollen, was ihr Betrieb anbietet — Handwerk, Dienstleistung oder ein kleines Unternehmen. Viele dieser Kunden entscheiden am Smartphone, ob sie anrufen oder weiter suchen. Die Website soll diesen Schritt leicht machen.",
+      "Sie erhalten drei Dinge, die für einen lokalen Betrieb den Unterschied machen: eine individuelle Business-Website, eine mobil nutzbare Version und die Grundlagen für lokales SEO. Dazu gehört ein direkter Weg zum Angebot — über das Kontaktformular, ohne Umweg über eine Agentur.",
+    ],
+    list: [
+      "Individuelle Business-Website mit Leistungen, Vertrauen und Kontakt",
+      "Mobil nutzbare Version für Smartphone und Tablet",
+      "Grundlagen für lokales SEO: Struktur, Seitentitel, Standort und Leistungen",
+      "Direktes Angebot nach einem kurzen Gespräch",
+    ],
+  },
+  {
+    id: "webdesign-geislingen-einleitung-fortsetzung",
+    title: "So entsteht die Website",
+    paragraphs: [
+      "Als lokaler Anbieter kenne ich die Erwartungen in der Region — von Handwerksbetrieben über Dienstleister bis zu kleinen Familienunternehmen. Statt einer anonymen Agentur-Lösung erhalten Sie eine Website, die zu Ihrem Betrieb passt: klar strukturiert, schnell ladend und so aufgebaut, dass Google Ihre Seiten sinnvoll einordnen kann.",
       "Bei AGR Multimedia entwickle ich Websites persönlich und direkt mit Ihnen. Sie wissen immer, wer Ihr Projekt betreut, welche Schritte als Nächstes kommen und was im vereinbarten Projektumfang enthalten ist. So entsteht ein digitaler Auftritt, der Ihre Arbeit widerspiegelt — professionell, modern und für echte Kunden gedacht, nicht für leere Marketingversprechen.",
       "Ob Sie gerade erst online starten oder Ihren bisherigen Auftritt verbessern möchten: Der Prozess beginnt mit einem kurzen Gespräch über Ihr Angebot, Ihre Zielgruppe und den gewünschten Umfang. Daraus entsteht ein konkreter Plan — ohne Fachchinesisch und ohne Druck. So wissen Sie von Anfang an, wofür Sie eine Website bekommen und welchen Nutzen sie für Ihren Betrieb haben kann.",
       "Professionelles Webdesign bedeutet für mich: Inhalte zuerst, Design als Werkzeug. Farben, Schriften und Layout unterstützen Ihre Botschaft — sie ersetzen sie nicht. So entsteht eine Seite, die nicht nur gut aussieht, sondern auch langfristig zu Ihrem Unternehmen passt.",

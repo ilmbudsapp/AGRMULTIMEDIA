@@ -35,7 +35,7 @@ export default function HomeServiceLinks() {
                 href={item.href}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[var(--studio-accent)] hover:text-[var(--studio-accent)]"
               >
-                {currentLanguage === "de" ? "Zur Leistungsseite" : "View service page"}
+                {item.linkLabel ?? (currentLanguage === "de" ? "Zur Leistungsseite" : "View service page")}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </article>

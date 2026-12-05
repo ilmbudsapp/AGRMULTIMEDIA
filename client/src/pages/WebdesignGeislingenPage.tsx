@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link } from "wouter";
 import { ChevronDown } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -16,6 +16,8 @@ import GoogleReviewsLink from "@/components/GoogleReviewsLink";
 import {
   WEBDESIGN_LANDING_FAQ,
   WEBDESIGN_LANDING_H1,
+  WEBDESIGN_LANDING_INTRO,
+  WEBDESIGN_LANDING_REFERENCE,
   WEBDESIGN_LANDING_SECTIONS,
 } from "@/data/webdesignGeislingenContent";
 import { breadcrumbListSchema } from "@/lib/breadcrumbs";
@@ -51,6 +53,7 @@ function LandingJsonLd() {
 
 const TOC_ITEMS = [
   { id: "webdesign-geislingen-einleitung", label: "Webdesign in Geislingen" },
+  { id: WEBDESIGN_LANDING_REFERENCE.id, label: "Referenz RL Gartenservice" },
   { id: "moderne-business-websites", label: "Business-Websites" },
   { id: "seo-optimierte-seiten", label: "SEO-optimierte Seiten" },
   { id: "lokale-google-sichtbarkeit", label: "Lokale Google-Sichtbarkeit" },
@@ -79,8 +82,7 @@ export default function WebdesignGeislingenPage() {
                 {WEBDESIGN_LANDING_H1}
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--studio-muted)] md:text-lg">
-                Moderne Business-Websites mit lokalem SEO in Geislingen an der Steige — für Handwerk, Dienstleister und
-                kleine Firmen, persönlich umgesetzt von AGR Multimedia.
+                {WEBDESIGN_LANDING_INTRO}
               </p>
               <UpdateDate />
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -103,7 +105,8 @@ export default function WebdesignGeislingenPage() {
 
             <div className="space-y-14 text-[var(--studio-muted)]">
               {WEBDESIGN_LANDING_SECTIONS.map((section) => (
-                <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`}>
+                <Fragment key={section.id}>
+                <section id={section.id} aria-labelledby={`${section.id}-heading`}>
                   <h2
                     id={`${section.id}-heading`}
                     className="text-balance text-xl font-semibold leading-snug text-[var(--studio-text)] md:text-2xl"
@@ -123,6 +126,46 @@ export default function WebdesignGeislingenPage() {
                     </ul>
                   )}
                 </section>
+                {section.id === "webdesign-geislingen-einleitung" && (
+              <section
+                id={WEBDESIGN_LANDING_REFERENCE.id}
+                aria-labelledby={`${WEBDESIGN_LANDING_REFERENCE.id}-heading`}
+                className="scroll-mt-28"
+              >
+                <h2
+                  id={`${WEBDESIGN_LANDING_REFERENCE.id}-heading`}
+                  className="text-balance text-xl font-semibold leading-snug text-[var(--studio-text)] md:text-2xl"
+                >
+                  {WEBDESIGN_LANDING_REFERENCE.title}
+                </h2>
+                <img
+                  src={WEBDESIGN_LANDING_REFERENCE.image}
+                  alt={WEBDESIGN_LANDING_REFERENCE.imageAlt}
+                  className="mt-6 w-full rounded-xl border border-[var(--studio-border)] bg-black/20 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p className="mt-4 text-sm leading-relaxed md:text-base">
+                  <span className="font-medium text-[var(--studio-text)]">Was gebraucht wurde. </span>
+                  {WEBDESIGN_LANDING_REFERENCE.need}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed md:text-base">
+                  <span className="font-medium text-[var(--studio-text)]">Was umgesetzt wurde. </span>
+                  {WEBDESIGN_LANDING_REFERENCE.done}
+                </p>
+                <p className="mt-5">
+                  <a
+                    href={WEBDESIGN_LANDING_REFERENCE.liveHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-sm font-semibold text-[var(--studio-accent)] underline-offset-4 hover:underline"
+                  >
+                    {WEBDESIGN_LANDING_REFERENCE.liveLabel}
+                  </a>
+                </p>
+              </section>
+                )}
+                </Fragment>
               ))}
 
               <section id="nachweisbare-erfolge" aria-labelledby="nachweisbare-erfolge-heading">
