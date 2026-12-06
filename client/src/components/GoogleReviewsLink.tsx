@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { GOOGLE_MAPS_PLACE_URL } from "@/data/agrGoogleReviews";
 import type { Language } from "@/lib/i18n";
 
 interface ReviewsLinkCopy {
@@ -37,7 +38,7 @@ export default function GoogleReviewsLink() {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
       <a
-        href="https://g.page/r/agr-multimedia-reviews"
+        href={GOOGLE_MAPS_PLACE_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-600/10 px-6 py-3 text-sm font-semibold text-blue-300 transition-all hover:border-blue-400/50 hover:bg-blue-600/20"

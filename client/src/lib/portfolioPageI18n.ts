@@ -33,6 +33,8 @@ export interface PortfolioPageCopy {
     ux: { title: string; description: string; cta: string };
   };
   projects: {
+    rlGartenservice: PortfolioProjectCopy;
+    idProfessional: PortfolioProjectCopy;
     tonisAutopflege: PortfolioProjectCopy;
     tairovicDarkVerzija: PortfolioProjectCopy;
     aisaOsmani: PortfolioProjectCopy;
@@ -110,6 +112,13 @@ const en: PortfolioPageCopy = {
       title: "RL Gartenservice",
       description:
         "Professional garden care & maintenance website for Gersthofen & Augsburg — services, before/after gallery, coverage area map and local SEO optimization for landscaping business.",
+      liveCta: "View live website",
+      gradeBadge: "Live · Local SEO",
+    },
+    idProfessional: {
+      title: "ID Professional – Gebäudereinigung in Titisee-Neustadt",
+      description:
+        "For ID Professional I built a mobile-friendly website with an overview of the cleaning services and direct contact by phone, email and WhatsApp. The project also included the technical SEO foundation and Google Search Console setup.",
       liveCta: "View live website",
       gradeBadge: "Live · Local SEO",
     },
@@ -227,6 +236,13 @@ const de: PortfolioPageCopy = {
       title: "RL Gartenservice",
       description:
         "Professionelle Gartenpflege-Website für Gersthofen & Augsburg — Dienstleistungen, Vorher/Nachher-Galerie, Einsatzgebiet-Karte und lokales SEO für Gartenbau-Unternehmen.",
+      liveCta: "Website live ansehen",
+      gradeBadge: "Live · Lokales SEO",
+    },
+    idProfessional: {
+      title: "ID Professional – Gebäudereinigung in Titisee-Neustadt",
+      description:
+        "Für ID Professional habe ich eine mobilfreundliche Website mit einer Übersicht der Reinigungsleistungen und direkten Kontaktmöglichkeiten per Telefon, E-Mail und WhatsApp umgesetzt. Zum Projekt gehörten außerdem die technische SEO-Grundlage und die Einrichtung der Google Search Console.",
       liveCta: "Website live ansehen",
       gradeBadge: "Live · Lokales SEO",
     },

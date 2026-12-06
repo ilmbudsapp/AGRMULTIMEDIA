@@ -20,6 +20,8 @@ import { toServiceLang } from "@/lib/servicePageI18n";
 
 const RL_GARTENSERVICE_LIVE = "https://www.rl-gartenservice.de/";
 const RL_GARTENSERVICE_IMG = "/portfolio/referenzen/00-rl-gartenservice.webp";
+const ID_PROFESSIONAL_LIVE = "https://www.id-professional.de/";
+const ID_PROFESSIONAL_IMG = "/portfolio/referenzen/07-id-professional.webp";
 const TONIS_AUTOPFLEGE_LIVE = "https://www.tonis-autopflege-goeppingen.de/";
 const TONIS_AUTOPFLEGE_IMG = "/portfolio/referenzen/01-tonis-autopflege.webp";
 const TAIROVIC_DARK_DEMO = "/demo/tairovic-dark-verzija/index.html";
@@ -246,6 +248,26 @@ export default function PortfolioShowcase() {
                     className={LIVE_BTN}
                   >
                     {p.projects.rlGartenservice.liveCta}
+                    <ExternalLink className="h-4 w-4" aria-hidden />
+                  </a>
+                </ProjectCard>
+                <ProjectCard
+                  image={ID_PROFESSIONAL_IMG}
+                  imageFit="contain"
+                  title={p.projects.idProfessional.title}
+                  description={p.projects.idProfessional.description}
+                  pillarLabel={p.categories.web.title}
+                  pillarIcon={LayoutGrid}
+                  pillarClass={webPillarClass}
+                  gradeBadge={p.projects.idProfessional.gradeBadge}
+                >
+                  <a
+                    href={ID_PROFESSIONAL_LIVE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={LIVE_BTN}
+                  >
+                    {p.projects.idProfessional.liveCta}
                     <ExternalLink className="h-4 w-4" aria-hidden />
                   </a>
                 </ProjectCard>
