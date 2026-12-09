@@ -13,5 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pages,
     { url: `${site.url}/impressum`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/datenschutz`, lastModified, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${site.url}/agb`, lastModified: new Date("2026-12-09"), changeFrequency: "yearly", priority: 0.3 },
   ];
 }

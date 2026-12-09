@@ -979,10 +979,35 @@ address > span { display: grid; gap: 0.15rem; }
   gap: 1rem;
   width: min(1120px, calc(100% - 2.8rem));
   margin: 2.4rem auto 0;
-  padding: 1.6rem 0.2rem 5.4rem;
+  padding: 1.6rem 0.2rem 1.8rem;
   background: transparent;
   color: var(--muted);
   border-top: 1px solid var(--line);
+}
+.legal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem 1.7rem;
+  width: 100%;
+  margin: 0;
+  padding: 1.05rem 1.4rem;
+  background: #eee5d7;
+  color: #6b6257;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.legal-bar a,
+.legal-bar .consent-settings {
+  color: #6b6257;
+  text-decoration: none;
+  font-weight: 450;
+}
+.legal-bar a:hover,
+.legal-bar .consent-settings:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 .site-footer strong { color: var(--forest); font-size: 1.2rem; }
 .site-footer p { margin: 0.35rem 0 0; color: var(--muted); }
@@ -1082,6 +1107,7 @@ address > span { display: grid; gap: 0.15rem; }
   padding: 0.9rem 1rem;
 }
 .legal h2 { margin-top: 1.8rem; font-size: 1.35rem; color: var(--forest); }
+.legal h3 { margin-top: 1.25rem; font-size: 1.12rem; color: var(--forest); }
 
 :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 
@@ -1103,6 +1129,11 @@ address > span { display: grid; gap: 0.15rem; }
   .hero-cta { max-width: calc(100% - 4.4rem); }
   .stat { text-align: left; }
   .stat strong { font-size: 3rem; }
+  .legal-bar {
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.05rem 1.2rem 5.2rem;
+  }
 }
 @media (min-width: 720px) {
   body { background-attachment: fixed; }

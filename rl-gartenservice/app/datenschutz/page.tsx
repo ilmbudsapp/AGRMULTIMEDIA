@@ -112,7 +112,7 @@ export default function PrivacyPage() {
           <p>
             Rechtsgrundlage für das Laden der Karte ist Ihre Einwilligung, Artikel 6 Abs. 1 lit. a DSGVO und
             § 25 Abs. 1 TDDDG. Die Entscheidung wird nur lokal in Ihrem Browser gespeichert, nicht auf unserem
-            Server. Sie können sie jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. Lehnen Sie
+            Server. Sie können sie jederzeit über „Cookies“ unten auf der Seite ändern. Lehnen Sie
             ab oder widerrufen Sie die Einwilligung, wird die Karte nicht mehr von Google geladen.
           </p>
 
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
           <p>
             Diese Website selbst setzt keine Cookies und kein Tracking. Eine Einwilligung fragen wir nur für
             die Google-Karte auf der Kontaktseite ab, weil Google dort eigene Cookies speichern kann. Die
-            Schaltflächen stehen in dem Hinweis und später unter „Cookie-Einstellungen“. Technisch nötige
+            Schaltflächen stehen in dem Hinweis und später unter „Cookies“. Technisch nötige
             Verbindungsdaten des Hostings fallen unter die oben genannte Interessenabwägung.
           </p>
 
@@ -186,7 +186,7 @@ export default function PrivacyPage() {
             Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und
             Datenübertragbarkeit. Soweit wir Daten auf Grundlage von Artikel 6 Abs. 1 lit. f DSGVO
             verarbeiten, können Sie widersprechen. Die Einwilligung für die Google-Karte können Sie jederzeit
-            über „Cookie-Einstellungen“ mit Wirkung für die Zukunft widerrufen.
+            über „Cookies“ mit Wirkung für die Zukunft widerrufen.
           </p>
           <p>
             Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Für den nicht-öffentlichen

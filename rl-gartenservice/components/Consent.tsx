@@ -42,7 +42,7 @@ export function Consent() {
 export function ConsentSettings() {
   return (
     <button type="button" className="consent-settings" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN))}>
-      Cookie-Einstellungen
+      Cookies
     </button>
   );
 }
