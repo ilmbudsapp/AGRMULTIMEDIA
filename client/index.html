@@ -51,16 +51,17 @@
             location.replace(location.pathname + (qs ? "?" + qs : "") + location.hash);
             return;
           }
-          if (lang === "en") {
-            var canonical = document.getElementById("canonical-url");
-            var enAbs = "https://www.agrmultimedia.com" + (location.pathname === "/" ? "/?lang=en" : location.pathname + "?lang=en");
-            if (canonical) canonical.setAttribute("href", enAbs);
-            var ogUrl = document.getElementById("og-url");
-            if (ogUrl) ogUrl.setAttribute("content", enAbs);
-            var twUrl = document.getElementById("twitter-url");
-            if (twUrl) twUrl.setAttribute("content", enAbs);
-            document.documentElement.lang = "en";
-          }
+          var isEn = lang === "en";
+          var path = location.pathname || "/";
+          var localized = "https://www.agrmultimedia.com" + (path === "/" ? "/" : path);
+          if (isEn) localized = path === "/" ? "https://www.agrmultimedia.com/?lang=en" : localized + "?lang=en";
+          var canonical = document.getElementById("canonical-url");
+          if (canonical) canonical.setAttribute("href", localized);
+          var ogUrl = document.getElementById("og-url");
+          if (ogUrl) ogUrl.setAttribute("content", localized);
+          var twUrl = document.getElementById("twitter-url");
+          if (twUrl) twUrl.setAttribute("content", localized);
+          document.documentElement.lang = isEn ? "en" : "de";
         } catch (e) {}
       })();
     </script>

@@ -1,5 +1,5 @@
-import { Suspense, lazy, useEffect } from "react";
-import { Switch, Route } from "wouter";
+import { Suspense, lazy, useCallback, useEffect } from "react";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -8,7 +8,7 @@ import { initGA } from "./lib/analytics";
 import { hasAnalyticsConsent } from "./lib/consent";
 import CookieConsent from "@/components/CookieConsent";
 import { useAnalytics } from "./hooks/use-analytics";
-import { LanguageProvider } from "./contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "./contexts/LanguageContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import MetaSEO from "./components/MetaSEO";
 import Redirect from "./components/Redirect";
@@ -17,6 +17,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PageLoadingFallback from "@/components/PageLoadingFallback";
 import ScrollToTop from "@/components/ScrollToTop";
 import LegacyHashRedirect from "@/components/LegacyHashRedirect";
+import { hrefForLanguage } from "@/lib/seo/multilingualUrls";
 import WebdesignGeislingenPage from "@/pages/WebdesignGeislingenPage";
 import StudioMotion from "@/components/StudioMotion";
 
@@ -52,8 +53,14 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   useAnalytics();
+  const { currentLanguage } = useLanguage();
+  const hrefs = useCallback(
+    (path: string) => (currentLanguage === "en" ? hrefForLanguage(path, "en") : path),
+    [currentLanguage],
+  );
 
   return (
+    <WouterRouter hrefs={hrefs}>
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/webdesign-geislingen-an-der-steige" component={WebdesignGeislingenPage} />
@@ -98,6 +105,7 @@ function Router() {
       <Route path="/demo/uganda-hilfe" component={UgandaHilfeDemoRedirect} />
       <Route component={NotFound} />
     </Switch>
+    </WouterRouter>
   );
 }
 

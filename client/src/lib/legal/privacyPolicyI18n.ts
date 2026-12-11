@@ -67,7 +67,7 @@ const de: PrivacyPolicyCopy = {
       id: "storage-local",
       title: "6. Lokale Speicherung (localStorage)",
       paragraphs: [
-        "Wir speichern in Ihrem Browser lokal: Ihre Sprachwahl (preferred-language), Ihre Cookie-/Einwilligungsentscheidung (agr-cookie-consent) sowie ggf. sprachspezifische Demo-Einstellungen auf Unterseiten.",
+        "Wir speichern in Ihrem Browser lokal: Ihre Cookie-/Einwilligungsentscheidung (agr-cookie-consent) sowie ggf. sprachspezifische Demo-Einstellungen auf Unterseiten. Die Sprache der öffentlichen Seiten folgt der URL, nicht einer gespeicherten Sprachwahl.",
         "Diese Speicherung ist technisch bzw. einwilligungsbasiert erforderlich, damit die Website Ihre Präferenzen beim nächsten Besuch wiedererkennt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO bzw. lit. a DSGVO (Einwilligung für Analytics).",
       ],
     },
@@ -193,7 +193,7 @@ const en: PrivacyPolicyCopy = {
       id: "storage-local",
       title: "6. Local storage (localStorage)",
       paragraphs: [
-        "We store language preference, cookie consent choice, and demo language settings locally in your browser.",
+        "We store the cookie consent choice and, where used, demo language settings locally in your browser. The language of public pages follows the URL, not a saved language preference.",
       ],
     },
     {
