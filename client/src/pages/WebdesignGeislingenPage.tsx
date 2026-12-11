@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ChevronDown } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -13,33 +14,38 @@ import GeoAeoDefinitions from "@/components/GeoAeoDefinitions";
 import ComparisonTable from "@/components/ComparisonTable";
 import RelatedServices from "@/components/RelatedServices";
 import GoogleReviewsLink from "@/components/GoogleReviewsLink";
-import {
-  WEBDESIGN_LANDING_FAQ,
-  WEBDESIGN_LANDING_H1,
-  WEBDESIGN_LANDING_INTRO,
-  WEBDESIGN_LANDING_REFERENCE,
-  WEBDESIGN_LANDING_SECTIONS,
-} from "@/data/webdesignGeislingenContent";
+import { getWebdesignLanding } from "@/data/webdesignGeislingenContent";
 import { breadcrumbListSchema } from "@/lib/breadcrumbs";
-import { faqPageNode, localBusinessNode } from "@/lib/localBusinessSchema";
+import { faqPageNode } from "@/lib/localBusinessSchema";
 import { enhancedLocalBusinessNode } from "@/lib/enhancedBusinessSchema";
 import { BUSINESS, ROUTES } from "@/lib/siteRoutes";
 
-const PAGE_URL = `${BUSINESS.url}${ROUTES.webdesignGeislingen}`;
+const PAGE_PATH = `${BUSINESS.url}${ROUTES.webdesignGeislingen}`;
 
-function LandingJsonLd() {
+function LandingJsonLd({
+  pageUrl,
+  name,
+  description,
+  faq,
+}: {
+  pageUrl: string;
+  name: string;
+  description: string;
+  faq: { question: string; answer: string }[];
+}) {
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
-      enhancedLocalBusinessNode(PAGE_URL),
-      faqPageNode(PAGE_URL, WEBDESIGN_LANDING_FAQ),
-      breadcrumbListSchema(ROUTES.webdesignGeislingen),
+      enhancedLocalBusinessNode(pageUrl),
+      faqPageNode(pageUrl, faq),
+      breadcrumbListSchema(ROUTES.webdesignGeislingen, pageUrl.includes("lang=en") ? "en" : "de"),
       {
         "@type": "WebPage",
-        "@id": `${PAGE_URL}#webpage`,
-        url: PAGE_URL,
-        name: WEBDESIGN_LANDING_H1,
-        description: "Webdesign-Studio in Geislingen an der Steige: moderne Websites, SEO, GEO/AEO für Handwerk und KMU.",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name,
+        description,
+        inLanguage: pageUrl.includes("lang=en") ? "en" : "de",
         dateModified: "2026-08-30",
         isPartOf: { "@id": `${BUSINESS.url}/#website` },
         author: { "@id": `${BUSINESS.url}/#person` },
@@ -51,17 +57,10 @@ function LandingJsonLd() {
   );
 }
 
-const TOC_ITEMS = [
-  { id: "webdesign-geislingen-einleitung", label: "Webdesign in Geislingen" },
-  { id: WEBDESIGN_LANDING_REFERENCE.id, label: "Referenz RL Gartenservice" },
-  { id: "moderne-business-websites", label: "Business-Websites" },
-  { id: "seo-optimierte-seiten", label: "SEO-optimierte Seiten" },
-  { id: "lokale-google-sichtbarkeit", label: "Lokale Google-Sichtbarkeit" },
-  { id: "agr-multimedia-lokal", label: "AGR Multimedia vor Ort" },
-  { id: "faq", label: "Häufige Fragen" },
-];
-
 export default function WebdesignGeislingenPage() {
+  const { currentLanguage } = useLanguage();
+  const copy = getWebdesignLanding(currentLanguage === "en" ? "en" : "de");
+  const pageUrl = currentLanguage === "en" ? `${PAGE_PATH}?lang=en` : PAGE_PATH;
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
 
   return (
@@ -70,19 +69,19 @@ export default function WebdesignGeislingenPage() {
       <BreadcrumbNav />
 
       <main id="main-content" className="pt-4 md:pt-6">
-        <LandingJsonLd />
+        <LandingJsonLd pageUrl={pageUrl} name={copy.h1} description={copy.description} faq={copy.faq} />
 
         <article className="border-b border-[var(--studio-border)] py-14 md:py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <header className="mb-12 text-center md:mb-16">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-blue-300/80">
-                Webagentur · Geislingen an der Steige
+                {copy.eyebrow}
               </p>
               <h1 className="text-balance text-2xl font-semibold tracking-tight text-[var(--studio-text)] md:text-4xl lg:text-[2.35rem]">
-                {WEBDESIGN_LANDING_H1}
+                {copy.h1}
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--studio-muted)] md:text-lg">
-                {WEBDESIGN_LANDING_INTRO}
+                {copy.intro}
               </p>
               <UpdateDate />
               <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -90,21 +89,21 @@ export default function WebdesignGeislingenPage() {
                   href={ROUTES.kontakt}
                   className="premium-cta rounded-full px-8 py-3 text-sm font-semibold"
                 >
-                  Angebot anfragen
+                  {copy.ctaPrimary}
                 </Link>
                 <Link
                   href={ROUTES.webdesignSeo}
                   className="rounded-full border border-white/20 px-8 py-3 text-sm font-medium text-[var(--studio-text)] hover:border-blue-300/50"
                 >
-                  Webdesign & SEO
+                  {copy.ctaSecondary}
                 </Link>
               </div>
             </header>
 
-            <PageTableOfContents items={TOC_ITEMS} />
+            <PageTableOfContents items={copy.toc} title={copy.tocTitle} />
 
             <div className="space-y-14 text-[var(--studio-muted)]">
-              {WEBDESIGN_LANDING_SECTIONS.map((section) => (
+              {copy.sections.map((section) => (
                 <Fragment key={section.id}>
                 <section id={section.id} aria-labelledby={`${section.id}-heading`}>
                   <h2
@@ -128,39 +127,39 @@ export default function WebdesignGeislingenPage() {
                 </section>
                 {section.id === "webdesign-geislingen-einleitung" && (
               <section
-                id={WEBDESIGN_LANDING_REFERENCE.id}
-                aria-labelledby={`${WEBDESIGN_LANDING_REFERENCE.id}-heading`}
+                id={copy.reference.id}
+                aria-labelledby={`${copy.reference.id}-heading`}
                 className="scroll-mt-28"
               >
                 <h2
-                  id={`${WEBDESIGN_LANDING_REFERENCE.id}-heading`}
+                  id={`${copy.reference.id}-heading`}
                   className="text-balance text-xl font-semibold leading-snug text-[var(--studio-text)] md:text-2xl"
                 >
-                  {WEBDESIGN_LANDING_REFERENCE.title}
+                  {copy.reference.title}
                 </h2>
                 <img
-                  src={WEBDESIGN_LANDING_REFERENCE.image}
-                  alt={WEBDESIGN_LANDING_REFERENCE.imageAlt}
+                  src={copy.reference.image}
+                  alt={copy.reference.imageAlt}
                   className="mt-6 w-full rounded-xl border border-[var(--studio-border)] bg-black/20 object-contain"
                   loading="lazy"
                   decoding="async"
                 />
                 <p className="mt-4 text-sm leading-relaxed md:text-base">
-                  <span className="font-medium text-[var(--studio-text)]">Was gebraucht wurde. </span>
-                  {WEBDESIGN_LANDING_REFERENCE.need}
+                  <span className="font-medium text-[var(--studio-text)]">{copy.reference.needLabel}</span>
+                  {copy.reference.need}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed md:text-base">
-                  <span className="font-medium text-[var(--studio-text)]">Was umgesetzt wurde. </span>
-                  {WEBDESIGN_LANDING_REFERENCE.done}
+                  <span className="font-medium text-[var(--studio-text)]">{copy.reference.doneLabel}</span>
+                  {copy.reference.done}
                 </p>
                 <p className="mt-5">
                   <a
-                    href={WEBDESIGN_LANDING_REFERENCE.liveHref}
+                    href={copy.reference.liveHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center text-sm font-semibold text-[var(--studio-accent)] underline-offset-4 hover:underline"
                   >
-                    {WEBDESIGN_LANDING_REFERENCE.liveLabel}
+                    {copy.reference.liveLabel}
                   </a>
                 </p>
               </section>
@@ -168,22 +167,18 @@ export default function WebdesignGeislingenPage() {
                 </Fragment>
               ))}
 
-              <section id="nachweisbare-erfolge" aria-labelledby="nachweisbare-erfolge-heading">
+              <section id={copy.results.id} aria-labelledby={`${copy.results.id}-heading`}>
                 <h2
-                  id="nachweisbare-erfolge-heading"
+                  id={`${copy.results.id}-heading`}
                   className="text-balance text-xl font-semibold leading-snug text-[var(--studio-text)] md:text-2xl"
                 >
-                  Nachweisbare Erfolge für lokale Unternehmen in Geislingen
+                  {copy.results.title}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed md:text-base">
-                  Unsere Webdesign- und SEO-Arbeit liefert messbare Resultate für kleine und mittlere Unternehmen in der Region Geislingen. Bei Toni's Autopflege haben wir durch gezielte lokale SEO-Optimierung und eine moderne, mobilfreundliche Website einen Anstieg von +32% bei Kundenanfragen über die Website dokumentiert. Das Fahrradgeschäft FixBike konnte seinen SEO-Score von 49 auf 88 Punkte steigern, was zu deutlich besserer Auffindbarkeit in Google-Suchergebnissen führte. Die KFZ-Werkstatt Tairovic verzeichnete eine Steigerung der Online-Sichtbarkeit um +18% durch verbesserte lokale Rankings.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed md:text-base">
-                  Diese Ergebnisse aus 2025-2026 zeigen, wie wichtig moderne Technologien wie GEO (Generative Engine Optimization) und AEO (Answer Engine Optimization) für lokale Firmen geworden sind. GEO optimiert Ihre Inhalte speziell für KI-gestützte Suchmaschinen wie ChatGPT, Perplexity oder Google Gemini, während AEO sicherstellt, dass Ihre Website bei direkten Fragen in Suchergebnissen als präzise Antwort erscheint. Für einen Handwerksbetrieb in Geislingen bedeutet das: Wenn potenzielle Kunden nach "bester Autopflege in Geislingen" oder "Fahrradreparatur in meiner Nähe" fragen, erscheint Ihr Unternehmen prominent in den Antworten – nicht nur in traditionellen Suchergebnissen, sondern auch in KI-generierten Zusammenfassungen.
-                </p>
-                <p className="mt-4 text-sm leading-relaxed md:text-base">
-                  Wichtig ist dabei: Diese Zahlen basieren auf tatsächlichen Projekten und sind dokumentiert, stellen jedoch keine Garantie für zukünftige Ergebnisse dar. Jedes Unternehmen ist einzigartig, und der Erfolg hängt von vielen Faktoren ab – von der Branche über den Wettbewerb bis zur Qualität der Inhalte. Was wir garantieren können: eine professionelle, moderne Website mit solider technischer Grundlage, die alle aktuellen SEO-, GEO- und AEO-Best-Practices erfüllt und Ihrem Unternehmen die bestmögliche Ausgangsbasis für Online-Erfolg bietet.
-                </p>
+                {copy.results.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)} className="mt-4 text-sm leading-relaxed md:text-base">
+                    {paragraph}
+                  </p>
+                ))}
               </section>
             </div>
 
@@ -191,10 +186,10 @@ export default function WebdesignGeislingenPage() {
 
             <section id="faq" className="mt-16 border-t border-[var(--studio-border)] pt-14" aria-labelledby="faq-heading">
               <h2 id="faq-heading" className="text-2xl font-semibold text-[var(--studio-text)] md:text-3xl">
-                Häufige Fragen zum Webdesign in Geislingen
+                {copy.faqTitle}
               </h2>
               <div className="mt-8 space-y-3">
-                {WEBDESIGN_LANDING_FAQ.map((item, index) => {
+                {copy.faq.map((item, index) => {
                   const isOpen = faqOpenIndex === index;
                   return (
                     <div

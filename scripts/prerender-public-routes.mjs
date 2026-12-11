@@ -9,15 +9,20 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
-const outDir = path.join(root, "dist", "public");
+const outDir = process.env.PRERENDER_OUT
+  ? path.resolve(process.env.PRERENDER_OUT)
+  : path.join(root, "dist", "public");
+const indexPath = process.env.PRERENDER_INDEX
+  ? path.resolve(process.env.PRERENDER_INDEX)
+  : path.join(outDir, "index.html");
 const dataDir = path.join(root, "client", "src", "data");
 
-if (!fs.existsSync(outDir)) {
-  console.error("FAIL: dist/public missing — run vite build first");
+if (!fs.existsSync(indexPath)) {
+  console.error("FAIL: index html missing — run vite build first");
   process.exit(1);
 }
 
-const indexHtml = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
+const indexHtml = fs.readFileSync(indexPath, "utf8");
 const headMatch = indexHtml.match(/<head>[\s\S]*?<\/head>/i);
 const head = headMatch ? headMatch[0] : '<head><meta charset="UTF-8" /></head>';
 
@@ -135,7 +140,7 @@ const staticRoutes = [
     dir: "webdesign-geislingen-an-der-steige",
     title: "Webdesign Geislingen an der Steige | Professionelle Websites für KMU — AGR Multimedia",
     description:
-      "Professionelles Webdesign in Geislingen an der Steige für Handwerk und lokale Firmen. Lokales SEO, responsive Design, persönliche Betreuung.",
+      "Professionelles Webdesign in Geislingen an der Steige für Handwerk und lokale Firmen. Lokales SEO, responsive Design, persönliche Betreuung. Jetzt unverbindlich anfragen.",
     h1: "Webdesign Geislingen an der Steige — professionelle Websites für lokale Unternehmen",
     lead: "Moderne Business-Websites mit lokalem SEO für Handwerk, Dienstleister und kleine Firmen in Geislingen.",
     canonical: "https://www.agrmultimedia.com/webdesign-geislingen-an-der-steige",
@@ -147,6 +152,21 @@ const staticRoutes = [
     <p><strong>Für welche Branchen?</strong> Handwerk, Reinigung, Autopflege, Dienstleister.</p>
     <p><strong>Was kostet eine Website?</strong> Transparentes Angebot nach kurzem Gespräch.</p></section>
     <p><a href="/kontakt">Beratung</a> · <a href="/webdesign-seo">Webdesign &amp; SEO</a> · <a href="/blog">Blog</a></p>`,
+    en: {
+      title: "Web Design Geislingen an der Steige | Business Websites & SEO — AGR Multimedia",
+      description:
+        "Professional web design in Geislingen an der Steige: modern business websites, local SEO and responsive design for trades and SMEs. Individual quote after a free consultation.",
+      h1: "Web design in Geislingen an der Steige — professional websites for local businesses",
+      lead: "Modern business websites with local SEO for trades, service businesses and small firms in Geislingen.",
+      bodyHtml: `
+    <section><h2>Professional web design in Geislingen</h2>
+    <p>A website is often the first contact between a business and a potential customer. Professional web design builds trust and leads visitors to get in touch.</p>
+    <p>Basic sites from €890 · SEO package from €1,490 · complete package from €2,290 — an individual quote after a first conversation.</p></section>
+    <section><h2>FAQ</h2>
+    <p><strong>Which industries?</strong> Trades, cleaning, car care and service businesses.</p>
+    <p><strong>What does a website cost?</strong> A clear quote after a short conversation.</p></section>
+    <p><a href="/kontakt?lang=en">Consultation</a> · <a href="/webdesign-seo?lang=en">Web design &amp; SEO</a> · <a href="/blog?lang=en">Blog</a></p>`,
+    },
   },
 ];
 
@@ -171,7 +191,11 @@ function hreflangBlock(pathname) {
     <link rel="alternate" hreflang="x-default" href="${de}" />`;
 }
 
-function writeShell({ dir, title, description, h1, lead, canonical, bodyHtml = "" }) {
+function escapeAttr(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+function writeShell({ dir, title, description, h1, lead, canonical, bodyHtml = "", en }) {
   const routeDir = path.join(outDir, dir);
   fs.mkdirSync(routeDir, { recursive: true });
   const pathname = `/${String(dir).replace(/\\/g, "/")}`;
@@ -198,14 +222,31 @@ function writeShell({ dir, title, description, h1, lead, canonical, bodyHtml = "
   headBlock = headBlock
     .replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" id="og-url" content="${canonical}" />`)
     .replace(/<meta name="twitter:url"[^>]*>/i, `<meta name="twitter:url" id="twitter-url" content="${canonical}" />`);
+  if (en?.title) {
+    const langMetas = `<meta name="title-en" content="${escapeAttr(en.title)}" />\n    <meta name="description-en" content="${escapeAttr(en.description || "")}" />\n    `;
+    headBlock = headBlock.replace(/<script>/i, `${langMetas}<script>`);
+  }
+  const prerenderBody = en
+    ? `<div data-prerender-lang="de" lang="de">
+  <h1>${h1}</h1>
+  <p>${lead}</p>
+  ${bodyHtml}
+</div>
+<div data-prerender-lang="en" lang="en">
+  <h1>${en.h1}</h1>
+  <p>${en.lead}</p>
+  ${en.bodyHtml || ""}
+</div>`
+    : `<h1>${h1}</h1>
+  <p>${lead}</p>
+  ${bodyHtml}`;
   const page = `<!DOCTYPE html>
 <html lang="de">
 ${headBlock}
 <body>
-<main id="static-route-prerender" lang="de">
-  <h1>${h1}</h1>
-  <p>${lead}</p>
-  ${bodyHtml}
+${en ? `<style>html[lang="en"] #static-route-prerender [data-prerender-lang="de"],html:not([lang="en"]) #static-route-prerender [data-prerender-lang="en"]{display:none}</style>` : ""}
+<main id="static-route-prerender"${en ? "" : ` lang="de"`}>
+  ${prerenderBody}
 </main>
 <div id="root"></div>
     ${scripts}

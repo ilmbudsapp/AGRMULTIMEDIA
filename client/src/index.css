@@ -95,6 +95,11 @@
     border: 0;
   }
 
+  html[lang="en"] #static-route-prerender [data-prerender-lang="de"],
+  html:not([lang="en"]) #static-route-prerender [data-prerender-lang="en"] {
+    display: none;
+  }
+
   #static-crawler-home,
   #static-route-prerender {
     max-width: 48rem;

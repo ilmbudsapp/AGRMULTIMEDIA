@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ROUTES } from "@/lib/siteRoutes";
 
 type Variant = "home" | "webdesign-seo" | "pillar";
@@ -181,14 +182,63 @@ const COPY: Record<
   },
 };
 
+const PILLAR_EN: (typeof COPY)["pillar"] = {
+  takeawaysTitle: "Key takeaways — web design in Geislingen",
+  takeaways: [
+    "Professional web design builds trust before the first call.",
+    "Local SEO and Google Maps are part of being found in the region.",
+    "Trades and small firms need clear pages that work on a phone — not a crowded layout.",
+    "Quotes are individual, not a flat price with no context.",
+  ],
+  qaTitle: "Quick answers",
+  qa: [
+    {
+      q: "What does a website in Geislingen cost?",
+      a: "A basic site from about €890; after a first conversation you get a clear individual quote.",
+    },
+    {
+      q: "How long does a project take?",
+      a: "Often two to four weeks for a standard business website.",
+    },
+    {
+      q: "Why local web design?",
+      a: "Because customers search nearby — and you should be easy to reach in person.",
+    },
+  ],
+  defsTitle: "Glossary",
+  defs: [
+    { term: "Web design", def: "Planning, design and build of your business website." },
+    { term: "Local SEO", def: "Optimising for searches that include a place, and for Maps." },
+    { term: "NAP", def: "Name, address, phone — identical everywhere so Google can trust the listing." },
+    { term: "Responsive design", def: "The layout adapts to the screen size." },
+  ],
+  stat: "HubSpot’s State of Marketing (2025) reports that most consumer customers use several online sources before they buy — the website is often the first.",
+  statSource: "Source: HubSpot / Google Business Profile Help",
+  quote:
+    "For small firms in the region, the strongest local lever is the combination of a website, a Google profile and real reviews.",
+  quoteCite: "Local marketing — industry practice",
+  tipsTitle: "Tips for local businesses",
+  tips: [
+    "Keep the Google Business Profile up to date alongside the website.",
+    "Offer WhatsApp as an extra way to send an enquiry.",
+    "Show references with a short result, not only a logo.",
+  ],
+  conclusionTitle: "Summary and next step",
+  conclusion:
+    "Professional web design in Geislingen is worth it for any business that wants to be found online. The next step is a short first conversation — clear, and with no obligation.",
+  cta: "Request a consultation",
+};
+
 type Props = { variant: Variant; className?: string };
 
 export default function SeoAeoEnhancement({ variant, className = "" }: Props) {
-  const c = COPY[variant];
+  const { currentLanguage } = useLanguage();
+  const englishPillar = variant === "pillar" && currentLanguage === "en";
+  const c = englishPillar ? PILLAR_EN : COPY[variant];
   const sectionClass = `mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${className}`;
 
   return (
-    <aside className={sectionClass} aria-label="SEO und AEO Ergänzungen">
+    <aside className={sectionClass} aria-label={englishPillar ? "SEO and AEO notes" : "SEO und AEO Ergänzungen"}>
       <section className="mb-12">
         <h2 className="text-xl font-semibold text-[var(--studio-text)] md:text-2xl">{c.takeawaysTitle}</h2>
         <ul className="mt-4 space-y-2 text-[var(--studio-muted)]">
@@ -226,12 +276,12 @@ export default function SeoAeoEnhancement({ variant, className = "" }: Props) {
       </section>
 
       <p className="mb-8 text-sm leading-relaxed text-[var(--studio-muted)] md:text-base">
-        <strong>Datenpunkt:</strong> {c.stat}{" "}
+        <strong>{englishPillar ? "Data point:" : "Datenpunkt:"}</strong> {c.stat}{" "}
         <cite className="not-italic text-[var(--studio-muted)]">({c.statSource})</cite>
       </p>
 
-      <blockquote className="mb-8 border-l-4 border-blue-400/60 pl-4 italic text-[var(--studio-muted)]">
-        „{c.quote}" — <cite>{c.quoteCite}</cite>
+        <blockquote className="mb-8 border-l-4 border-blue-400/60 pl-4 italic text-[var(--studio-muted)]">
+        {englishPillar ? `"${c.quote}"` : `„${c.quote}"`} — <cite>{c.quoteCite}</cite>
       </blockquote>
 
       <section className="mb-12">
@@ -247,7 +297,7 @@ export default function SeoAeoEnhancement({ variant, className = "" }: Props) {
         <h2 className="text-xl font-semibold text-[var(--studio-text)]">{c.conclusionTitle}</h2>
         <p className="mt-3 leading-relaxed text-[var(--studio-muted)]">{c.conclusion}</p>
         <p className="mt-2 text-xs text-[var(--studio-muted)]">
-          Stand: <time dateTime="2026-08-05">5. August 2026</time>
+          {englishPillar ? "Updated:" : "Stand:"} <time dateTime="2026-08-05">{englishPillar ? "5 August 2026" : "5. August 2026"}</time>
         </p>
         <Link
           href={ROUTES.kontakt}

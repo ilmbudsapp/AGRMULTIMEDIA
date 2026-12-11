@@ -1,3 +1,5 @@
+import { WEBDESIGN_LANDING_EN } from "@/data/webdesignGeislingenContent.en";
+
 export const WEBDESIGN_LANDING_H1 =
   "Webdesign Geislingen an der Steige — professionelle Websites für lokale Unternehmen";
 
@@ -194,6 +196,47 @@ export const WEBDESIGN_LANDING_SECTIONS: WebdesignLandingSection[] = [
     ],
   },
 ];
+
+export const WEBDESIGN_LANDING_DE = {
+  eyebrow: "Webagentur · Geislingen an der Steige",
+  h1: WEBDESIGN_LANDING_H1,
+  intro: WEBDESIGN_LANDING_INTRO,
+  description: "Webdesign-Studio in Geislingen an der Steige: moderne Websites, SEO, GEO/AEO für Handwerk und KMU.",
+  ctaPrimary: "Angebot anfragen",
+  ctaSecondary: "Webdesign & SEO",
+  tocTitle: "Inhaltsverzeichnis",
+  toc: [
+    { id: "webdesign-geislingen-einleitung", label: "Webdesign in Geislingen" },
+    { id: WEBDESIGN_LANDING_REFERENCE.id, label: "Referenz RL Gartenservice" },
+    { id: "moderne-business-websites", label: "Business-Websites" },
+    { id: "seo-optimierte-seiten", label: "SEO-optimierte Seiten" },
+    { id: "lokale-google-sichtbarkeit", label: "Lokale Google-Sichtbarkeit" },
+    { id: "agr-multimedia-lokal", label: "AGR Multimedia vor Ort" },
+    { id: "faq", label: "Häufige Fragen" },
+  ],
+  reference: {
+    ...WEBDESIGN_LANDING_REFERENCE,
+    needLabel: "Was gebraucht wurde. ",
+    doneLabel: "Was umgesetzt wurde. ",
+  },
+  sections: WEBDESIGN_LANDING_SECTIONS,
+  results: {
+    id: "nachweisbare-erfolge",
+    title: "Nachweisbare Erfolge für lokale Unternehmen in Geislingen",
+    paragraphs: [
+      "Unsere Webdesign- und SEO-Arbeit liefert messbare Resultate für kleine und mittlere Unternehmen in der Region Geislingen. Bei Toni's Autopflege haben wir durch gezielte lokale SEO-Optimierung und eine moderne, mobilfreundliche Website einen Anstieg von +32% bei Kundenanfragen über die Website dokumentiert. Das Fahrradgeschäft FixBike konnte seinen SEO-Score von 49 auf 88 Punkte steigern, was zu deutlich besserer Auffindbarkeit in Google-Suchergebnissen führte. Die KFZ-Werkstatt Tairovic verzeichnete eine Steigerung der Online-Sichtbarkeit um +18% durch verbesserte lokale Rankings.",
+      "Diese Ergebnisse aus 2025-2026 zeigen, wie wichtig moderne Technologien wie GEO (Generative Engine Optimization) und AEO (Answer Engine Optimization) für lokale Firmen geworden sind. GEO optimiert Ihre Inhalte speziell für KI-gestützte Suchmaschinen wie ChatGPT, Perplexity oder Google Gemini, während AEO sicherstellt, dass Ihre Website bei direkten Fragen in Suchergebnissen als präzise Antwort erscheint. Für einen Handwerksbetrieb in Geislingen bedeutet das: Wenn potenzielle Kunden nach \"bester Autopflege in Geislingen\" oder \"Fahrradreparatur in meiner Nähe\" fragen, erscheint Ihr Unternehmen prominent in den Antworten – nicht nur in traditionellen Suchergebnissen, sondern auch in KI-generierten Zusammenfassungen.",
+      "Wichtig ist dabei: Diese Zahlen basieren auf tatsächlichen Projekten und sind dokumentiert, stellen jedoch keine Garantie für zukünftige Ergebnisse dar. Jedes Unternehmen ist einzigartig, und der Erfolg hängt von vielen Faktoren ab – von der Branche über den Wettbewerb bis zur Qualität der Inhalte. Was wir garantieren können: eine professionelle, moderne Website mit solider technischer Grundlage, die alle aktuellen SEO-, GEO- und AEO-Best-Practices erfüllt und Ihrem Unternehmen die bestmögliche Ausgangsbasis für Online-Erfolg bietet.",
+    ],
+  },
+  faqTitle: "Häufige Fragen zum Webdesign in Geislingen",
+  faq: [] as WebdesignLandingFaqItem[],
+};
+
+export function getWebdesignLanding(lang: "de" | "en") {
+  if (lang === "en") return WEBDESIGN_LANDING_EN;
+  return { ...WEBDESIGN_LANDING_DE, faq: WEBDESIGN_LANDING_FAQ };
+}
 
 export const WEBDESIGN_LANDING_FAQ: WebdesignLandingFaqItem[] = [
   {

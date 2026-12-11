@@ -1,10 +1,12 @@
 import { Link, useLocation } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { getBreadcrumbItems } from "@/lib/breadcrumbs";
 import { ROUTES } from "@/lib/siteRoutes";
 
 export default function BreadcrumbNav() {
   const [pathname] = useLocation();
-  const items = getBreadcrumbItems(pathname);
+  const { currentLanguage } = useLanguage();
+  const items = getBreadcrumbItems(pathname, currentLanguage === "en" ? "en" : "de");
 
   if (pathname === ROUTES.home || pathname === "" || items.length < 2) {
     return null;
@@ -12,7 +14,7 @@ export default function BreadcrumbNav() {
 
   return (
     <nav
-      aria-label="Brotkrumen-Navigation"
+      aria-label={currentLanguage === "en" ? "Breadcrumb" : "Brotkrumen-Navigation"}
       className="mx-auto max-w-6xl px-4 pb-4 pt-2 sm:px-6 lg:px-8"
     >
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--studio-muted)] md:text-sm">

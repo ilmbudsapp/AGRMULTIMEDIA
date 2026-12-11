@@ -62,6 +62,27 @@
           var twUrl = document.getElementById("twitter-url");
           if (twUrl) twUrl.setAttribute("content", localized);
           document.documentElement.lang = isEn ? "en" : "de";
+          if (isEn) {
+            var titleEn = document.querySelector('meta[name="title-en"]');
+            var descEn = document.querySelector('meta[name="description-en"]');
+            if (titleEn && titleEn.content) {
+              document.title = titleEn.content;
+              var ogTitle = document.getElementById("og-title");
+              if (ogTitle) ogTitle.setAttribute("content", titleEn.content);
+              var twTitle = document.getElementById("twitter-title");
+              if (twTitle) twTitle.setAttribute("content", titleEn.content);
+            }
+            if (descEn && descEn.content) {
+              var metaDesc = document.getElementById("meta-description");
+              if (metaDesc) metaDesc.setAttribute("content", descEn.content);
+              var ogDesc = document.getElementById("og-description");
+              if (ogDesc) ogDesc.setAttribute("content", descEn.content);
+              var twDesc = document.getElementById("twitter-description");
+              if (twDesc) twDesc.setAttribute("content", descEn.content);
+            }
+            var ogLocale = document.getElementById("og-locale");
+            if (ogLocale) ogLocale.setAttribute("content", "en_US");
+          }
         } catch (e) {}
       })();
     </script>
