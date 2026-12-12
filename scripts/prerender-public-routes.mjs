@@ -130,11 +130,27 @@ const staticRoutes = [
   },
   {
     dir: "graphic-design",
-    title: "Grafikdesign für kleine Unternehmen — AGR Multimedia",
-    description: "Logo, Corporate Design, Branding — AGR Multimedia Geislingen.",
+    title: "Grafikdesign Geislingen | Branding & Logo",
+    description:
+      "Grafikdesign als Ergänzung zum Webauftritt: Logo, Branding, Flyer und Marketing-Visuals für KMU in Geislingen an der Steige.",
     h1: "Grafikdesign für kleine Unternehmen",
-    lead: "Corporate Design, Branding, Visitenkarten und visuelle Systeme.",
+    lead: "Klare und praktische visuelle Kommunikation für Unternehmen, die professionelles Branding für Web, Social Media und Print brauchen.",
     canonical: "https://www.agrmultimedia.com/graphic-design",
+    bodyHtml: `
+    <section><h2>Service-Kategorien</h2>
+    <p>Corporate Design, Fotomanipulation, Branding, Visitenkarten, Filmplakat und Retusche-Arbeiten.</p></section>
+    <p><a href="/kontakt">Grafikdesign-Beratung anfragen</a> · <a href="/portfolio">Portfolio</a></p>`,
+    en: {
+      title: "Graphic Design & Branding | AGR Multimedia Geislingen",
+      description:
+        "Logo design, branding systems, and marketing visuals that help small businesses look professional online and in print.",
+      h1: "Graphic Design Services for Small Businesses",
+      lead: "Clean and practical visual communication for businesses that need professional branding across web, social, and print.",
+      bodyHtml: `
+    <section><h2>Service categories</h2>
+    <p>Corporate design, photo manipulation, branding, business cards, movie posters and retouching.</p></section>
+    <p><a href="/kontakt?lang=en">Request graphic design consultation</a> · <a href="/portfolio?lang=en">Portfolio</a></p>`,
+    },
   },
   {
     dir: "webdesign-geislingen-an-der-steige",
