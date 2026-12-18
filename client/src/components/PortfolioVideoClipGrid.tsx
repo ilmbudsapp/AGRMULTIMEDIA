@@ -62,7 +62,7 @@ function PortfolioVideoClipCard({
         }
         controls
         playsInline
-        preload="auto"
+        preload="metadata"
         poster={clip.poster}
         aria-label={ariaLabel}
         onPlay={(event) => {

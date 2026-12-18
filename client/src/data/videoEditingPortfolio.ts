@@ -27,6 +27,45 @@ const AI = "/Video Ai";
 
 export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
   {
+    id: "movie-trailer",
+    src: asset("movie-trailer.mp4"),
+    poster: asset("posters/movie-trailer.webp"),
+  },
+  {
+    id: "streha-e-miresise",
+    src: asset("streha-e-miresise.mp4"),
+    poster: asset("posters/streha-e-miresise.webp"),
+  },
+  {
+    id: "nje-bilete-nje-shprese",
+    src: asset("nje-bilete-nje-shprese.mp4"),
+    poster: asset("posters/nje-bilete-nje-shprese.webp"),
+    portrait: true,
+  },
+  {
+    id: "fliesen-materialfilm",
+    src: asset("fliesen-materialfilm.mp4"),
+    poster: asset("posters/fliesen-materialfilm.webp"),
+    portrait: true,
+  },
+  {
+    id: "agr-trockenbau",
+    src: asset("agr-trockenbau.mp4"),
+    poster: asset("posters/agr-trockenbau.webp"),
+    portrait: true,
+  },
+  {
+    id: "agr-gastro",
+    src: asset("agr-gastro.mp4"),
+    poster: asset("posters/agr-gastro.webp"),
+    portrait: true,
+  },
+  {
+    id: "lultima-chiamata",
+    src: asset("lultima-chiamata.mp4"),
+    poster: asset("posters/lultima-chiamata.webp"),
+  },
+  {
     id: "agr-reklama",
     src: encodeURI(`${AI}/14.mp4`),
     poster: encodeURI(`${AI}/posters/14.webp`),
