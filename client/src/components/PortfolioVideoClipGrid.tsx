@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type PortfolioVideoClip = {
   id: string;
@@ -13,11 +13,59 @@ type Props = {
   clipAriaLabel: (index: number) => string;
 };
 
+/** Put each next clip in the shorter column so a tall reel does not leave a hole beside a wide clip. */
+function packColumns(clips: PortfolioVideoClip[]) {
+  const columns: { clip: PortfolioVideoClip; index: number }[][] = [[], []];
+  const heights = [0, 0];
+
+  clips.forEach((clip, index) => {
+    const col = heights[0] <= heights[1] ? 0 : 1;
+    columns[col].push({ clip, index });
+    heights[col] += clip.portrait ? 16 / 9 : 9 / 16;
+  });
+
+  return columns;
+}
+
+function useSmUp() {
+  const [smUp, setSmUp] = useState(() =>
+    typeof window === "undefined" ? true : window.matchMedia("(min-width: 640px)").matches,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const sync = () => setSmUp(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  return smUp;
+}
+
 export default function PortfolioVideoClipGrid({ clips, clipAriaLabel }: Props) {
+  const smUp = useSmUp();
+
+  if (!smUp) {
+    return (
+      <div className="mt-6 flex flex-col gap-4">
+        {clips.map((clip, index) => (
+          <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
+        ))}
+      </div>
+    );
+  }
+
+  const columns = packColumns(clips);
+
   return (
-    <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
-      {clips.map((clip, index) => (
-        <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
+    <div className="mt-6 grid grid-cols-2 items-start gap-4">
+      {columns.map((column, columnIndex) => (
+        <div key={columnIndex} className="flex flex-col gap-4">
+          {column.map(({ clip, index }) => (
+            <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
+          ))}
+        </div>
       ))}
     </div>
   );
