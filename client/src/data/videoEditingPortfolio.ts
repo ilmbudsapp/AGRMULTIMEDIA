@@ -27,11 +27,6 @@ const AI = "/Video Ai";
 
 export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
   {
-    id: "movie-trailer",
-    src: asset("movie-trailer.mp4"),
-    poster: asset("posters/movie-trailer.webp"),
-  },
-  {
     id: "streha-e-miresise",
     src: asset("streha-e-miresise.mp4"),
     poster: asset("posters/streha-e-miresise.webp"),
