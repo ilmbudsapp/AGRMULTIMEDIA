@@ -27,6 +27,7 @@ export interface PortfolioPageCopy {
     aiVideo: { title: string; description: string; cta: string; clipAriaLabel: string };
     movieTrailerAi: { title: string; intro: string; tools: string; clipAriaLabel: string };
     companyAdsAi: { title: string; tools: string; clipAriaLabel: string };
+    shortClipsAi: { title: string; tools: string; clipAriaLabel: string };
     graphic: { title: string; intro: string };
     brandGraphics: { title: string; description: string };
     aiPhoto: { title: string; description: string };
@@ -66,9 +67,8 @@ const en: PortfolioPageCopy = {
         "Business websites with technical SEO, AEO, GEO and conversion-focused structure — from local SMEs to service brands in Germany.",
     },
     video: {
-      title: "Video editing & AI video production",
-      intro:
-        "Classic Premiere Pro edits on one side, AI-generated clips on the other — clearly separated so you see exactly how each project was made.",
+      title: "Video editing",
+      intro: "Classic video editing with Adobe Premiere Pro.",
     },
     videoEditing: {
       title: "Video editing",
@@ -96,6 +96,12 @@ const en: PortfolioPageCopy = {
       tools:
         "Video ads for companies created with AI tools: Veo 3.1, Kling, Seedance 2.0 and edited in Adobe Premiere Pro.",
       clipAriaLabel: "AI company ad {n}",
+    },
+    shortClipsAi: {
+      title: "Short video clips",
+      tools:
+        "Short video clips created with AI tools: Veo 3.1, Kling, Seedance 2.0 and edited in Adobe Premiere Pro.",
+      clipAriaLabel: "Short AI video clip {n}",
     },
     graphic: {
       title: "Graphic design & AI photo creation",
@@ -202,9 +208,8 @@ const de: PortfolioPageCopy = {
         "Business-Websites mit technischem SEO, AEO, GEO und conversion-orientierter Struktur — für KMU und Dienstleister in Deutschland.",
     },
     video: {
-      title: "Video-Schnitt & KI-Videoproduktion",
-      intro:
-        "Klassischer Premiere-Pro-Schnitt links, KI-generierte Clips rechts — klar getrennt, damit Sie die Herkunft jedes Projekts sofort erkennen.",
+      title: "Video-Schnitt",
+      intro: "Klassischer Videoschnitt mit Adobe Premiere Pro.",
     },
     videoEditing: {
       title: "Video-Schnitt",
@@ -232,6 +237,12 @@ const de: PortfolioPageCopy = {
       tools:
         "Video-Werbung für Unternehmen, erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0 und montiert in Adobe Premiere Pro.",
       clipAriaLabel: "KI-Werbeclip {n}",
+    },
+    shortClipsAi: {
+      title: "Kurze Videoclips",
+      tools:
+        "Kurze Videoclips, erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0 und montiert in Adobe Premiere Pro.",
+      clipAriaLabel: "Kurzer KI-Videoclip {n}",
     },
     graphic: {
       title: "Grafikdesign & KI-Fotokreation",

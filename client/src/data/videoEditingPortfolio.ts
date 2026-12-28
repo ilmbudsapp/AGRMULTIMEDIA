@@ -77,17 +77,6 @@ export const COMPANY_AD_AI_CLIPS: VideoEditingClip[] = [
 
 export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
   {
-    id: "streha-e-miresise",
-    src: asset("streha-e-miresise.mp4"),
-    poster: asset("posters/streha-e-miresise.webp"),
-  },
-  {
-    id: "nje-bilete-nje-shprese",
-    src: asset("nje-bilete-nje-shprese.mp4"),
-    poster: asset("posters/nje-bilete-nje-shprese.webp"),
-    portrait: true,
-  },
-  {
     id: "thear",
     src: encodeURI("/Case Studio/THEAR REALM TV-Video clip.mp4"),
     poster: encodeURI("/Case Studio/06.jpg"),

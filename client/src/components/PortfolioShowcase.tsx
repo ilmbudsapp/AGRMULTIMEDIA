@@ -14,7 +14,7 @@ import AiVideoClipGrid from "@/components/AiVideoClipGrid";
 import PortfolioImageGallery from "@/components/PortfolioImageGallery";
 import PortfolioVideoClipGrid from "@/components/PortfolioVideoClipGrid";
 import VideoEditingClipGrid from "@/components/VideoEditingClipGrid";
-import { MOVIE_TRAILER_AI_CLIPS } from "@/data/videoAiPortfolio";
+import { MOVIE_TRAILER_AI_CLIPS, SHORT_AI_CLIPS, VIDEO_AI_CLIPS } from "@/data/videoAiPortfolio";
 import { COMPANY_AD_AI_CLIPS } from "@/data/videoEditingPortfolio";
 import { brandingGalleryByLang } from "@/data/brandingGallery";
 import { fotoKreiraneSaAiGalleryByLang } from "@/data/fotoKreiraneSaAiGallery";
@@ -183,6 +183,7 @@ export default function PortfolioShowcase() {
   const showVideo = filter === "all" || filter === "video";
   const showMovieTrailers = filter === "all" || filter === "video";
   const showCompanyAds = filter === "all" || filter === "video";
+  const showShortClips = filter === "all" || filter === "video";
   const showGraphic = filter === "all" || filter === "graphic";
   const showUx = filter === "all";
 
@@ -420,6 +421,22 @@ export default function PortfolioShowcase() {
             </CategoryBlock>
           )}
 
+          {showShortClips && (
+            <CategoryBlock
+              id="kratki-video-klipovi"
+              icon={Clapperboard}
+              title={p.categories.shortClipsAi.title}
+              intro={p.categories.shortClipsAi.tools}
+            >
+              <PortfolioVideoClipGrid
+                clips={SHORT_AI_CLIPS}
+                clipAriaLabel={(index) =>
+                  p.categories.shortClipsAi.clipAriaLabel.replace("{n}", String(index))
+                }
+              />
+            </CategoryBlock>
+          )}
+
           {showVideo && (
             <CategoryBlock
               id="portfolio-video"
@@ -427,7 +444,7 @@ export default function PortfolioShowcase() {
               title={p.categories.video.title}
               intro={p.categories.video.intro}
             >
-              <div className="grid gap-8 lg:grid-cols-2">
+              <div className={VIDEO_AI_CLIPS.length > 0 ? "grid gap-8 lg:grid-cols-2" : "grid gap-8"}>
                 <article className="flex flex-col rounded-2xl border border-amber-400/20 bg-amber-500/[0.06] p-6 md:p-8">
                   <div className="flex items-center gap-2">
                     <Clapperboard className="h-5 w-5 text-amber-300" aria-hidden />
@@ -450,25 +467,27 @@ export default function PortfolioShowcase() {
                   </div>
                 </article>
 
-                <article className="flex flex-col rounded-2xl border border-violet-400/20 bg-violet-500/[0.06] p-6 md:p-8">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-[var(--studio-accent)]" aria-hidden />
-                    <h3 className="text-lg font-semibold text-violet-100">{p.categories.aiVideo.title}</h3>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--studio-muted)] md:text-base">
-                    {p.categories.aiVideo.description}
-                  </p>
-                  <AiVideoClipGrid
-                    clipAriaLabel={(index) =>
-                      p.categories.aiVideo.clipAriaLabel.replace("{n}", String(index))
-                    }
-                  />
-                  <div className="mt-6">
-                    <Link href="/kontakt" className={LIVE_BTN}>
-                      {p.categories.aiVideo.cta}
-                    </Link>
-                  </div>
-                </article>
+                {VIDEO_AI_CLIPS.length > 0 && (
+                  <article className="flex flex-col rounded-2xl border border-violet-400/20 bg-violet-500/[0.06] p-6 md:p-8">
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 text-[var(--studio-accent)]" aria-hidden />
+                      <h3 className="text-lg font-semibold text-violet-100">{p.categories.aiVideo.title}</h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--studio-muted)] md:text-base">
+                      {p.categories.aiVideo.description}
+                    </p>
+                    <AiVideoClipGrid
+                      clipAriaLabel={(index) =>
+                        p.categories.aiVideo.clipAriaLabel.replace("{n}", String(index))
+                      }
+                    />
+                    <div className="mt-6">
+                      <Link href="/kontakt" className={LIVE_BTN}>
+                        {p.categories.aiVideo.cta}
+                      </Link>
+                    </div>
+                  </article>
+                )}
               </div>
             </CategoryBlock>
           )}

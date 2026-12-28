@@ -45,10 +45,24 @@ export const MOVIE_TRAILER_AI_CLIPS: VideoAiClip[] = [
   { id: "02", src: asset("02.mp4"), poster: asset("posters/02.webp") },
 ];
 
-export const VIDEO_AI_CLIPS: VideoAiClip[] = [
+/** Short AI clips marked for their own portfolio section. */
+export const SHORT_AI_CLIPS: VideoAiClip[] = [
+  {
+    id: "streha-e-miresise",
+    src: encodeURI("/Video editing/streha-e-miresise.mp4"),
+    poster: encodeURI("/Video editing/posters/streha-e-miresise.webp"),
+  },
+  {
+    id: "nje-bilete-nje-shprese",
+    src: encodeURI("/Video editing/nje-bilete-nje-shprese.mp4"),
+    poster: encodeURI("/Video editing/posters/nje-bilete-nje-shprese.webp"),
+    portrait: true,
+  },
   { id: "03", src: asset("03.mp4"), poster: asset("posters/03.webp") },
   { id: "05", src: asset("05.mp4"), poster: asset("posters/05.webp") },
   { id: "07", src: asset("07.mp4"), poster: asset("posters/07.webp") },
   { id: "08", src: asset("08.mp4"), poster: asset("posters/08.webp") },
   { id: "09", src: asset("09.mp4"), poster: asset("posters/09.webp") },
 ];
+
+export const VIDEO_AI_CLIPS: VideoAiClip[] = [];
