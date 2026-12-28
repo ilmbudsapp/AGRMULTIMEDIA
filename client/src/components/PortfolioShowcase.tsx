@@ -402,10 +402,19 @@ export default function PortfolioShowcase() {
               intro={p.categories.companyAdsAi.tools}
             >
               <PortfolioVideoClipGrid
-                clips={COMPANY_AD_AI_CLIPS}
+                clips={COMPANY_AD_AI_CLIPS.filter((clip) => clip.portrait)}
                 layout="reels"
                 clipAriaLabel={(index) =>
                   p.categories.companyAdsAi.clipAriaLabel.replace("{n}", String(index))
+                }
+              />
+              <PortfolioVideoClipGrid
+                clips={COMPANY_AD_AI_CLIPS.filter((clip) => !clip.portrait)}
+                clipAriaLabel={(index) =>
+                  p.categories.companyAdsAi.clipAriaLabel.replace(
+                    "{n}",
+                    String(COMPANY_AD_AI_CLIPS.filter((clip) => clip.portrait).length + index),
+                  )
                 }
               />
             </CategoryBlock>

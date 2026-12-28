@@ -47,9 +47,7 @@ export const MOVIE_TRAILER_AI_CLIPS: VideoAiClip[] = [
 
 export const VIDEO_AI_CLIPS: VideoAiClip[] = [
   { id: "03", src: asset("03.mp4"), poster: asset("posters/03.webp") },
-  { id: "04", src: asset("04.mp4"), poster: asset("posters/04.webp") },
   { id: "05", src: asset("05.mp4"), poster: asset("posters/05.webp") },
-  { id: "06", src: asset("06.mp4"), poster: asset("posters/06.webp") },
   { id: "07", src: asset("07.mp4"), poster: asset("posters/07.webp") },
   { id: "08", src: asset("08.mp4"), poster: asset("posters/08.webp") },
   { id: "09", src: asset("09.mp4"), poster: asset("posters/09.webp") },

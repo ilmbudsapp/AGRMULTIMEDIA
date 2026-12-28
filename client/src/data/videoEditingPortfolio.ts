@@ -63,6 +63,16 @@ export const COMPANY_AD_AI_CLIPS: VideoEditingClip[] = [
     poster: encodeURI(`${AI}/posters/11.webp`),
     portrait: true,
   },
+  {
+    id: "kurzvideo-intro",
+    src: encodeURI(`${AI}/04.mp4`),
+    poster: encodeURI(`${AI}/posters/04.webp`),
+  },
+  {
+    id: "buero-werbung",
+    src: encodeURI(`${AI}/06.mp4`),
+    poster: encodeURI(`${AI}/posters/06.webp`),
+  },
 ];
 
 export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
