@@ -14,7 +14,7 @@ import AiVideoClipGrid from "@/components/AiVideoClipGrid";
 import PortfolioImageGallery from "@/components/PortfolioImageGallery";
 import PortfolioVideoClipGrid from "@/components/PortfolioVideoClipGrid";
 import VideoEditingClipGrid from "@/components/VideoEditingClipGrid";
-import { MOVIE_TRAILER_AI_CLIPS, SHORT_AI_CLIPS, VIDEO_AI_CLIPS } from "@/data/videoAiPortfolio";
+import { MOVIE_TRAILER_AI_CLIPS, SHORT_AI_CLIPS, SPIRITUAL_AI_CLIPS, VIDEO_AI_CLIPS } from "@/data/videoAiPortfolio";
 import { COMPANY_AD_AI_CLIPS } from "@/data/videoEditingPortfolio";
 import { brandingGalleryByLang } from "@/data/brandingGallery";
 import { fotoKreiraneSaAiGalleryByLang } from "@/data/fotoKreiraneSaAiGallery";
@@ -184,6 +184,7 @@ export default function PortfolioShowcase() {
   const showMovieTrailers = filter === "all" || filter === "video";
   const showCompanyAds = filter === "all" || filter === "video";
   const showShortClips = filter === "all" || filter === "video";
+  const showSpiritual = filter === "all" || filter === "video";
   const showGraphic = filter === "all" || filter === "graphic";
   const showUx = filter === "all";
 
@@ -432,6 +433,22 @@ export default function PortfolioShowcase() {
                 clips={SHORT_AI_CLIPS}
                 clipAriaLabel={(index) =>
                   p.categories.shortClipsAi.clipAriaLabel.replace("{n}", String(index))
+                }
+              />
+            </CategoryBlock>
+          )}
+
+          {showSpiritual && (
+            <CategoryBlock
+              id="spiritualni-video-spotovi"
+              icon={Clapperboard}
+              title={p.categories.spiritualAi.title}
+              intro={p.categories.spiritualAi.tools}
+            >
+              <PortfolioVideoClipGrid
+                clips={SPIRITUAL_AI_CLIPS}
+                clipAriaLabel={(index) =>
+                  p.categories.spiritualAi.clipAriaLabel.replace("{n}", String(index))
                 }
               />
             </CategoryBlock>

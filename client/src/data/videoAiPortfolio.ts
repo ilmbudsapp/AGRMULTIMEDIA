@@ -63,6 +63,28 @@ export const SHORT_AI_CLIPS: VideoAiClip[] = [
   { id: "07", src: asset("07.mp4"), poster: asset("posters/07.webp") },
   { id: "08", src: asset("08.mp4"), poster: asset("posters/08.webp") },
   { id: "09", src: asset("09.mp4"), poster: asset("posters/09.webp") },
+  { id: "ketchup", src: asset("ketchup.mp4"), poster: asset("posters/ketchup.webp"), portrait: true },
+  { id: "lulu", src: asset("lulu.mp4"), poster: asset("posters/lulu.webp"), portrait: true },
+];
+
+const ILAHIJE = "/Ilahije";
+
+function ilahijeAsset(file: string): string {
+  return encodeURI(`${ILAHIJE}/${file}`);
+}
+
+/** Spiritual AI video spots. */
+export const SPIRITUAL_AI_CLIPS: VideoAiClip[] = [
+  {
+    id: "drite-ne-pragun-e-heshtjes",
+    src: ilahijeAsset("drite-ne-pragun-e-heshtjes.mp4"),
+    poster: ilahijeAsset("posters/drite-ne-pragun-e-heshtjes.webp"),
+  },
+  {
+    id: "kur-te-dalim-para-allahut",
+    src: ilahijeAsset("kur-te-dalim-para-allahut.mp4"),
+    poster: ilahijeAsset("posters/kur-te-dalim-para-allahut.webp"),
+  },
 ];
 
 export const VIDEO_AI_CLIPS: VideoAiClip[] = [];

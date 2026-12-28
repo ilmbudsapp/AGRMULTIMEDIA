@@ -28,6 +28,7 @@ export interface PortfolioPageCopy {
     movieTrailerAi: { title: string; intro: string; tools: string; clipAriaLabel: string };
     companyAdsAi: { title: string; tools: string; clipAriaLabel: string };
     shortClipsAi: { title: string; tools: string; clipAriaLabel: string };
+    spiritualAi: { title: string; tools: string; clipAriaLabel: string };
     graphic: { title: string; intro: string };
     brandGraphics: { title: string; description: string };
     aiPhoto: { title: string; description: string };
@@ -102,6 +103,12 @@ const en: PortfolioPageCopy = {
       tools:
         "Short video clips created with AI tools: Veo 3.1, Kling, Seedance 2.0 and edited in Adobe Premiere Pro.",
       clipAriaLabel: "Short AI video clip {n}",
+    },
+    spiritualAi: {
+      title: "Spiritual video spots",
+      tools:
+        "Spiritual video spots created with AI tools: Veo 3.1, Kling, Seedance 2.0 and edited in Adobe Premiere Pro.",
+      clipAriaLabel: "Spiritual AI video spot {n}",
     },
     graphic: {
       title: "Graphic design & AI photo creation",
@@ -243,6 +250,12 @@ const de: PortfolioPageCopy = {
       tools:
         "Kurze Videoclips, erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0 und montiert in Adobe Premiere Pro.",
       clipAriaLabel: "Kurzer KI-Videoclip {n}",
+    },
+    spiritualAi: {
+      title: "Spirituelle Videospots",
+      tools:
+        "Spirituelle Videospots, erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0 und montiert in Adobe Premiere Pro.",
+      clipAriaLabel: "Spiritueller KI-Videospot {n}",
     },
     graphic: {
       title: "Grafikdesign & KI-Fotokreation",
