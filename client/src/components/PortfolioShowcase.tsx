@@ -455,18 +455,30 @@ export default function PortfolioShowcase() {
               intro={p.categories.companyAdsAi.tools}
             >
               <PortfolioVideoClipGrid
-                clips={COMPANY_AD_AI_CLIPS.filter((clip) => clip.portrait)}
-                layout="reels"
+                clips={COMPANY_AD_AI_CLIPS.filter((clip) => clip.lead)}
+                layout="lead"
                 clipAriaLabel={(index) =>
                   p.categories.companyAdsAi.clipAriaLabel.replace("{n}", String(index))
                 }
               />
               <PortfolioVideoClipGrid
-                clips={COMPANY_AD_AI_CLIPS.filter((clip) => !clip.portrait)}
+                clips={COMPANY_AD_AI_CLIPS.filter((clip) => clip.portrait)}
+                layout="reels"
                 clipAriaLabel={(index) =>
                   p.categories.companyAdsAi.clipAriaLabel.replace(
                     "{n}",
-                    String(COMPANY_AD_AI_CLIPS.filter((clip) => clip.portrait).length + index),
+                    String(COMPANY_AD_AI_CLIPS.filter((clip) => clip.lead).length + index),
+                  )
+                }
+              />
+              <PortfolioVideoClipGrid
+                clips={COMPANY_AD_AI_CLIPS.filter((clip) => !clip.portrait && !clip.lead)}
+                clipAriaLabel={(index) =>
+                  p.categories.companyAdsAi.clipAriaLabel.replace(
+                    "{n}",
+                    String(
+                      COMPANY_AD_AI_CLIPS.filter((clip) => clip.lead || clip.portrait).length + index,
+                    ),
                   )
                 }
               />

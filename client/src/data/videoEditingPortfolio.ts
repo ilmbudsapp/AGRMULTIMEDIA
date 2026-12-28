@@ -8,6 +8,8 @@ export type VideoEditingClip = {
   src: string;
   poster: string;
   portrait?: boolean;
+  /** Landscape ads shown first, above the vertical company reels. */
+  lead?: boolean;
 };
 
 function asset(file: string): string {
@@ -27,6 +29,12 @@ const AI = "/Video Ai";
 
 /** Vertical company ads created with AI and edited in Premiere Pro. */
 export const COMPANY_AD_AI_CLIPS: VideoEditingClip[] = [
+  {
+    id: "agr-multimedia-werbung",
+    src: asset("agr-multimedia-werbung.mp4"),
+    poster: asset("posters/agr-multimedia-werbung.webp"),
+    lead: true,
+  },
   {
     id: "fliesen-materialfilm",
     src: asset("fliesen-materialfilm.mp4"),

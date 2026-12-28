@@ -12,7 +12,7 @@ type Props = {
   clips: PortfolioVideoClip[];
   clipAriaLabel: (index: number) => string;
   /** Equal vertical reels: 2 columns on small screens, 3 from large screens. */
-  layout?: "packed" | "reels";
+  layout?: "packed" | "reels" | "lead";
 };
 
 /** Put each next clip in the shorter column so a tall reel does not leave a hole beside a wide clip. */
@@ -51,6 +51,16 @@ export default function PortfolioVideoClipGrid({ clips, clipAriaLabel, layout = 
   if (layout === "reels") {
     return (
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {clips.map((clip, index) => (
+          <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
+        ))}
+      </div>
+    );
+  }
+
+  if (layout === "lead") {
+    return (
+      <div className="mt-6 grid grid-cols-1 gap-4">
         {clips.map((clip, index) => (
           <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
         ))}
