@@ -409,6 +409,46 @@ const EXTRA_EN: Record<string, RouteSeo> = {
       "Selected web design, branding, video, and AI multimedia projects — explore case studies and results.",
     keywords: "web design portfolio, Geislingen, branding case study, AI multimedia, digital marketing projects",
   },
+  "/portfolio/webdesign": {
+    title: "Web Design Portfolio | AGR Multimedia",
+    description: "Business websites and SEO case studies from AGR Multimedia.",
+    keywords: "web design portfolio, Geislingen, SEO case studies",
+  },
+  "/portfolio/movie-trailer": {
+    title: "AI Movie Trailers | AGR Multimedia Portfolio",
+    description: "Movie trailers created with AI tools and edited in Adobe Premiere Pro.",
+    keywords: "AI movie trailer, Veo, Kling, Seedance, AGR Multimedia",
+  },
+  "/portfolio/video-reklame": {
+    title: "AI Video Ads for Companies | AGR Multimedia Portfolio",
+    description: "Company video ads created with AI tools and edited in Adobe Premiere Pro.",
+    keywords: "AI video ads, company commercials, AGR Multimedia",
+  },
+  "/portfolio/kurze-videoclips": {
+    title: "Short AI Video Clips | AGR Multimedia Portfolio",
+    description: "Short video clips created with AI tools and edited in Adobe Premiere Pro.",
+    keywords: "short AI video clips, AGR Multimedia",
+  },
+  "/portfolio/spirituelle-videospots": {
+    title: "Spiritual AI Video Spots | AGR Multimedia Portfolio",
+    description: "Spiritual video spots created with AI tools and edited in Adobe Premiere Pro.",
+    keywords: "spiritual video spots, AI video, AGR Multimedia",
+  },
+  "/portfolio/video-schnitt": {
+    title: "Video Editing Portfolio | AGR Multimedia",
+    description: "Classic video editing with Adobe Premiere Pro and After Effects CC.",
+    keywords: "video editing portfolio, Premiere Pro, After Effects, AGR Multimedia",
+  },
+  "/portfolio/grafik": {
+    title: "Graphic Design Portfolio | AGR Multimedia",
+    description: "Brand graphics and AI photo creation from AGR Multimedia.",
+    keywords: "graphic design portfolio, AI images, AGR Multimedia",
+  },
+  "/portfolio/ux": {
+    title: "UX and Engineering | AGR Multimedia Portfolio",
+    description: "UX, technical SEO, accessibility and performance work from AGR Multimedia.",
+    keywords: "UX engineering, technical SEO, AGR Multimedia",
+  },
   "/blog": {
     title: "Digital Marketing & Web Design Blog | AGR Multimedia",
     description:
@@ -545,6 +585,46 @@ const EXTRA_DE: Record<string, RouteSeo> = {
     description:
       "Ausgewählte Projekte: Webdesign, Branding, Video und KI-Multimedia.",
     keywords: "Webdesign Portfolio, Geislingen, Branding, KI Multimedia, Fallstudien",
+  },
+  "/portfolio/webdesign": {
+    title: "Webdesign Portfolio | AGR Multimedia",
+    description: "Business-Websites und SEO-Fallstudien von AGR Multimedia.",
+    keywords: "Webdesign Portfolio, Geislingen, SEO Fallstudien",
+  },
+  "/portfolio/movie-trailer": {
+    title: "Movie-Trailer mit KI | AGR Multimedia Portfolio",
+    description: "Movie-Trailer, erstellt mit KI-Tools und geschnitten in Adobe Premiere Pro.",
+    keywords: "KI Movie Trailer, Veo, Kling, Seedance, AGR Multimedia",
+  },
+  "/portfolio/video-reklame": {
+    title: "KI-Video-Werbung für Unternehmen | AGR Multimedia Portfolio",
+    description: "Video-Werbung für Unternehmen, erstellt mit KI-Tools und montiert in Adobe Premiere Pro.",
+    keywords: "KI Videowerbung, Unternehmensvideo, AGR Multimedia",
+  },
+  "/portfolio/kurze-videoclips": {
+    title: "Kurze KI-Videoclips | AGR Multimedia Portfolio",
+    description: "Kurze Videoclips, erstellt mit KI-Tools und montiert in Adobe Premiere Pro.",
+    keywords: "kurze KI Videoclips, AGR Multimedia",
+  },
+  "/portfolio/spirituelle-videospots": {
+    title: "Spirituelle KI-Videospots | AGR Multimedia Portfolio",
+    description: "Spirituelle Videospots, erstellt mit KI-Tools und montiert in Adobe Premiere Pro.",
+    keywords: "spirituelle Videospots, KI Video, AGR Multimedia",
+  },
+  "/portfolio/video-schnitt": {
+    title: "Video-Schnitt Portfolio | AGR Multimedia",
+    description: "Klassischer Videoschnitt mit Adobe Premiere Pro und After Effects CC.",
+    keywords: "Video-Schnitt Portfolio, Premiere Pro, After Effects, AGR Multimedia",
+  },
+  "/portfolio/grafik": {
+    title: "Grafikdesign Portfolio | AGR Multimedia",
+    description: "Markengrafiken und KI-Fotokreation von AGR Multimedia.",
+    keywords: "Grafikdesign Portfolio, KI Bilder, AGR Multimedia",
+  },
+  "/portfolio/ux": {
+    title: "UX und Engineering | AGR Multimedia Portfolio",
+    description: "UX, technisches SEO, Barrierefreiheit und Performance von AGR Multimedia.",
+    keywords: "UX Engineering, technisches SEO, AGR Multimedia",
   },
   "/blog": {
     title: "Blog: Digitales Marketing & Webdesign | AGR Multimedia",

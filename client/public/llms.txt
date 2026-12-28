@@ -34,6 +34,14 @@ Web design, graphic design & branding, video production, digital marketing, and 
 - Home: /
 - Services: /services
 - Portfolio: /portfolio
+- Portfolio Webdesign: /portfolio/webdesign
+- Portfolio Movie-Trailer: /portfolio/movie-trailer
+- Portfolio Video-Werbung: /portfolio/video-reklame
+- Portfolio Kurze Videoclips: /portfolio/kurze-videoclips
+- Portfolio Spirituelle Videospots: /portfolio/spirituelle-videospots
+- Portfolio Video-Schnitt: /portfolio/video-schnitt
+- Portfolio Grafik: /portfolio/grafik
+- Portfolio UX: /portfolio/ux
 - About: /about
 - Blog index: /blog
 - Contact: /contact

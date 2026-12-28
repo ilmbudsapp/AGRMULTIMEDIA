@@ -1,4 +1,5 @@
 import { BUSINESS, ROUTES } from "@/lib/siteRoutes";
+import { portfolioSectionFromLocation } from "@/data/portfolioSections";
 
 export type BreadcrumbItem = {
   name: string;
@@ -63,7 +64,8 @@ export function getBreadcrumbItems(pathname: string, lang: "de" | "en" = "de"): 
 
   if (pathname.startsWith("/portfolio/") && pathname !== ROUTES.portfolio) {
     items.push({ name: "Portfolio", path: ROUTES.portfolio });
-    items.push({ name: "Case Study", path: pathname });
+    const section = portfolioSectionFromLocation(pathname, "");
+    items.push({ name: section ? section.slug : "Case Study", path: pathname });
     return items;
   }
 

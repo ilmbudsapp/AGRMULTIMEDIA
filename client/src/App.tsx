@@ -74,6 +74,14 @@ function Router() {
       <Route path="/portfolio/corporate-video">{() => <Redirect to="/portfolio" />}</Route>
       <Route path="/portfolio/product-photography">{() => <Redirect to="/portfolio" />}</Route>
       <Route path="/portfolio/packaging-design">{() => <Redirect to="/portfolio" />}</Route>
+      <Route path="/portfolio/webdesign" component={PortfolioPage} />
+      <Route path="/portfolio/movie-trailer" component={PortfolioPage} />
+      <Route path="/portfolio/video-reklame" component={PortfolioPage} />
+      <Route path="/portfolio/kurze-videoclips" component={PortfolioPage} />
+      <Route path="/portfolio/spirituelle-videospots" component={PortfolioPage} />
+      <Route path="/portfolio/video-schnitt" component={PortfolioPage} />
+      <Route path="/portfolio/grafik" component={PortfolioPage} />
+      <Route path="/portfolio/ux" component={PortfolioPage} />
       <Route path="/portfolio/:slug" component={CaseStudyRoute} />
       <Route path="/portfolio" component={PortfolioPage} />
       <Route path="/contact">{() => <Redirect to="/kontakt" />}</Route>

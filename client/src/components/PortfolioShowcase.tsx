@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Link } from "wouter";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation } from "wouter";
 import {
   Clapperboard,
   ExternalLink,
@@ -16,9 +16,10 @@ import PortfolioVideoClipGrid from "@/components/PortfolioVideoClipGrid";
 import VideoEditingClipGrid from "@/components/VideoEditingClipGrid";
 import { MOVIE_TRAILER_AI_CLIPS, SHORT_AI_CLIPS, SPIRITUAL_AI_CLIPS, VIDEO_AI_CLIPS } from "@/data/videoAiPortfolio";
 import { COMPANY_AD_AI_CLIPS } from "@/data/videoEditingPortfolio";
+import { PORTFOLIO_SECTIONS, portfolioSectionFromLocation, portfolioSectionHref } from "@/data/portfolioSections";
 import { brandingGalleryByLang } from "@/data/brandingGallery";
 import { fotoKreiraneSaAiGalleryByLang } from "@/data/fotoKreiraneSaAiGallery";
-import type { PortfolioFilterId } from "@/lib/portfolioPageI18n";
+import type { PortfolioFilterId, PortfolioPageCopy } from "@/lib/portfolioPageI18n";
 import { toServiceLang } from "@/lib/servicePageI18n";
 
 const RL_GARTENSERVICE_LIVE = "https://www.rl-gartenservice.de/";
@@ -135,6 +136,29 @@ function ProjectCard({
   );
 }
 
+function sectionNavLabel(id: string, p: PortfolioPageCopy): string {
+  switch (id) {
+    case "portfolio-web":
+      return p.categories.web.title;
+    case "movie-trailer-ai":
+      return p.categories.movieTrailerAi.title;
+    case "video-reklame-ai":
+      return p.categories.companyAdsAi.title;
+    case "kratki-video-klipovi":
+      return p.categories.shortClipsAi.title;
+    case "spiritualni-video-spotovi":
+      return p.categories.spiritualAi.title;
+    case "portfolio-video":
+      return p.categories.video.title;
+    case "portfolio-graphic":
+      return p.categories.graphic.title;
+    case "portfolio-ux":
+      return p.categories.ux.title;
+    default:
+      return id;
+  }
+}
+
 function CategoryBlock({
   id,
   icon: Icon,
@@ -148,6 +172,7 @@ function CategoryBlock({
   intro: string;
   children: ReactNode;
 }) {
+  const href = portfolioSectionHref(id);
   return (
     <section id={id} className="scroll-mt-28 border-t border-[var(--studio-border)] pt-14 first:border-t-0 first:pt-0">
       <div className="mb-8 flex items-start gap-4">
@@ -155,8 +180,15 @@ function CategoryBlock({
           <Icon className="h-5 w-5" aria-hidden />
         </span>
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--studio-text)] md:text-3xl">{title}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--studio-text)] md:text-3xl">
+            <Link href={href} className="hover:text-[var(--studio-accent)]">
+              {title}
+            </Link>
+          </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--studio-muted)] md:text-base">{intro}</p>
+          <Link href={href} className="mt-2 inline-block text-xs text-[var(--studio-muted)] underline-offset-2 hover:underline">
+            {href}
+          </Link>
         </div>
       </div>
       {children}
@@ -168,7 +200,14 @@ export default function PortfolioShowcase() {
   const { tSpec, currentLanguage } = useLanguage();
   const p = tSpec.portfolioPage;
   const lang = toServiceLang(currentLanguage);
+  const [location] = useLocation();
   const [filter, setFilter] = useState<PortfolioFilterId>("all");
+
+  useEffect(() => {
+    if (portfolioSectionFromLocation(window.location.pathname, window.location.hash)) {
+      setFilter("all");
+    }
+  }, [location]);
 
   const brandSamples = useMemo(() => brandingGalleryByLang[lang].slice(0, 6), [lang]);
   const aiPhotoSamples = useMemo(() => fotoKreiraneSaAiGalleryByLang[lang].slice(0, 6), [lang]);
@@ -228,6 +267,18 @@ export default function PortfolioShowcase() {
             );
           })}
         </div>
+
+        <nav className="mt-8 flex flex-wrap justify-center gap-2" aria-label={p.pageTitle}>
+          {PORTFOLIO_SECTIONS.map((section) => (
+            <Link
+              key={section.slug}
+              href={`/portfolio/${section.slug}`}
+              className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[var(--studio-muted)] hover:border-white/25 hover:text-[var(--studio-accent)]"
+            >
+              {sectionNavLabel(section.id, p)}
+            </Link>
+          ))}
+        </nav>
 
         <div className="mt-14 space-y-14">
           {showWeb && (
