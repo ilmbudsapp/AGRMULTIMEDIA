@@ -69,12 +69,12 @@ const en: PortfolioPageCopy = {
     },
     video: {
       title: "Video editing",
-      intro: "Classic video editing with Adobe Premiere Pro.",
+      intro: "Classic video editing with Adobe Premiere Pro and After Effects CC.",
     },
     videoEditing: {
       title: "Video editing",
       description:
-        "High-end video editing with Adobe Premiere Pro — 100% handcrafted storytelling, pacing and dynamics.",
+        "High-end video editing with Adobe Premiere Pro and After Effects CC — 100% handcrafted storytelling, pacing and dynamics.",
       badge: "Adobe Premiere Pro",
       cta: "Request video editing",
       clipAriaLabel: "Premiere Pro editing clip {n}",
@@ -216,12 +216,12 @@ const de: PortfolioPageCopy = {
     },
     video: {
       title: "Video-Schnitt",
-      intro: "Klassischer Videoschnitt mit Adobe Premiere Pro.",
+      intro: "Klassischer Videoschnitt mit Adobe Premiere Pro und After Effects CC.",
     },
     videoEditing: {
       title: "Video-Schnitt",
       description:
-        "High-End Videoschnitt mit Adobe Premiere Pro (100% Handarbeit, Storytelling & Dynamik).",
+        "High-End Videoschnitt mit Adobe Premiere Pro und After Effects CC (100% Handarbeit, Storytelling & Dynamik).",
       badge: "Adobe Premiere Pro",
       cta: "Video-Schnitt anfragen",
       clipAriaLabel: "Premiere-Pro-Schnitt {n}",
