@@ -25,18 +25,8 @@ function videoFileFor(n: number): string {
 /** Kickstarter highlight + all editing samples from `/Video editing`. */
 const AI = "/Video Ai";
 
-export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
-  {
-    id: "streha-e-miresise",
-    src: asset("streha-e-miresise.mp4"),
-    poster: asset("posters/streha-e-miresise.webp"),
-  },
-  {
-    id: "nje-bilete-nje-shprese",
-    src: asset("nje-bilete-nje-shprese.mp4"),
-    poster: asset("posters/nje-bilete-nje-shprese.webp"),
-    portrait: true,
-  },
+/** Vertical company ads created with AI and edited in Premiere Pro. */
+export const COMPANY_AD_AI_CLIPS: VideoEditingClip[] = [
   {
     id: "fliesen-materialfilm",
     src: asset("fliesen-materialfilm.mp4"),
@@ -71,6 +61,20 @@ export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
     id: "movie-werbung",
     src: encodeURI(`${AI}/11.mp4`),
     poster: encodeURI(`${AI}/posters/11.webp`),
+    portrait: true,
+  },
+];
+
+export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
+  {
+    id: "streha-e-miresise",
+    src: asset("streha-e-miresise.mp4"),
+    poster: asset("posters/streha-e-miresise.webp"),
+  },
+  {
+    id: "nje-bilete-nje-shprese",
+    src: asset("nje-bilete-nje-shprese.mp4"),
+    poster: asset("posters/nje-bilete-nje-shprese.webp"),
     portrait: true,
   },
   {

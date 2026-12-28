@@ -11,6 +11,8 @@ export type PortfolioVideoClip = {
 type Props = {
   clips: PortfolioVideoClip[];
   clipAriaLabel: (index: number) => string;
+  /** Equal vertical reels: 2 columns on small screens, 3 from large screens. */
+  layout?: "packed" | "reels";
 };
 
 /** Put each next clip in the shorter column so a tall reel does not leave a hole beside a wide clip. */
@@ -43,8 +45,18 @@ function useSmUp() {
   return smUp;
 }
 
-export default function PortfolioVideoClipGrid({ clips, clipAriaLabel }: Props) {
+export default function PortfolioVideoClipGrid({ clips, clipAriaLabel, layout = "packed" }: Props) {
   const smUp = useSmUp();
+
+  if (layout === "reels") {
+    return (
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {clips.map((clip, index) => (
+          <PortfolioVideoClipCard key={clip.id} clip={clip} ariaLabel={clipAriaLabel(index + 1)} />
+        ))}
+      </div>
+    );
+  }
 
   if (!smUp) {
     return (

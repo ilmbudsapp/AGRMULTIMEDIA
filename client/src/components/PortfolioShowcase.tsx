@@ -15,6 +15,7 @@ import PortfolioImageGallery from "@/components/PortfolioImageGallery";
 import PortfolioVideoClipGrid from "@/components/PortfolioVideoClipGrid";
 import VideoEditingClipGrid from "@/components/VideoEditingClipGrid";
 import { MOVIE_TRAILER_AI_CLIPS } from "@/data/videoAiPortfolio";
+import { COMPANY_AD_AI_CLIPS } from "@/data/videoEditingPortfolio";
 import { brandingGalleryByLang } from "@/data/brandingGallery";
 import { fotoKreiraneSaAiGalleryByLang } from "@/data/fotoKreiraneSaAiGallery";
 import type { PortfolioFilterId } from "@/lib/portfolioPageI18n";
@@ -181,6 +182,7 @@ export default function PortfolioShowcase() {
   const showWeb = filter === "all" || filter === "web";
   const showVideo = filter === "all" || filter === "video";
   const showMovieTrailers = filter === "all" || filter === "video";
+  const showCompanyAds = filter === "all" || filter === "video";
   const showGraphic = filter === "all" || filter === "graphic";
   const showUx = filter === "all";
 
@@ -387,6 +389,23 @@ export default function PortfolioShowcase() {
                 clips={MOVIE_TRAILER_AI_CLIPS}
                 clipAriaLabel={(index) =>
                   p.categories.movieTrailerAi.clipAriaLabel.replace("{n}", String(index))
+                }
+              />
+            </CategoryBlock>
+          )}
+
+          {showCompanyAds && (
+            <CategoryBlock
+              id="video-reklame-ai"
+              icon={Clapperboard}
+              title={p.categories.companyAdsAi.title}
+              intro={p.categories.companyAdsAi.tools}
+            >
+              <PortfolioVideoClipGrid
+                clips={COMPANY_AD_AI_CLIPS}
+                layout="reels"
+                clipAriaLabel={(index) =>
+                  p.categories.companyAdsAi.clipAriaLabel.replace("{n}", String(index))
                 }
               />
             </CategoryBlock>

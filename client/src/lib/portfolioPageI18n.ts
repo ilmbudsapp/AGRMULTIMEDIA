@@ -26,6 +26,7 @@ export interface PortfolioPageCopy {
     videoEditing: { title: string; description: string; badge: string; cta: string; clipAriaLabel: string };
     aiVideo: { title: string; description: string; cta: string; clipAriaLabel: string };
     movieTrailerAi: { title: string; intro: string; tools: string; clipAriaLabel: string };
+    companyAdsAi: { title: string; tools: string; clipAriaLabel: string };
     graphic: { title: string; intro: string };
     brandGraphics: { title: string; description: string };
     aiPhoto: { title: string; description: string };
@@ -89,6 +90,12 @@ const en: PortfolioPageCopy = {
       intro: "Cinematic trailers generated with AI and edited for a finished film look.",
       tools: "Created with AI tools: Veo 3.1, Kling, Seedance 2.0. Edited in Adobe Premiere Pro.",
       clipAriaLabel: "AI movie trailer {n}",
+    },
+    companyAdsAi: {
+      title: "Video ads for companies",
+      tools:
+        "Video ads for companies created with AI tools: Veo 3.1, Kling, Seedance 2.0 and edited in Adobe Premiere Pro.",
+      clipAriaLabel: "AI company ad {n}",
     },
     graphic: {
       title: "Graphic design & AI photo creation",
@@ -219,6 +226,12 @@ const de: PortfolioPageCopy = {
       intro: "Filmtrailer, die mit KI erzeugt und für einen fertigen Kino-Look geschnitten sind.",
       tools: "Erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0. Schnitt mit Adobe Premiere Pro.",
       clipAriaLabel: "KI-Movie-Trailer {n}",
+    },
+    companyAdsAi: {
+      title: "Video-Werbung für Unternehmen",
+      tools:
+        "Video-Werbung für Unternehmen, erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0 und montiert in Adobe Premiere Pro.",
+      clipAriaLabel: "KI-Werbeclip {n}",
     },
     graphic: {
       title: "Grafikdesign & KI-Fotokreation",
