@@ -56,11 +56,6 @@ export const VIDEO_EDITING_CLIPS: VideoEditingClip[] = [
     portrait: true,
   },
   {
-    id: "lultima-chiamata",
-    src: asset("lultima-chiamata.mp4"),
-    poster: asset("posters/lultima-chiamata.webp"),
-  },
-  {
     id: "agr-reklama",
     src: encodeURI(`${AI}/14.mp4`),
     poster: encodeURI(`${AI}/posters/14.webp`),

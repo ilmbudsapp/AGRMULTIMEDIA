@@ -5,7 +5,6 @@ const V = "/Video Ai";
 const P = `${V}/posters`;
 
 const clips: { src: string; poster: string }[] = [
-  { src: `${V}/12.mp4`, poster: `${P}/12.jpg` },
   { src: `${V}/13.mp4`, poster: `${P}/13.jpg` },
   { src: `${V}/01.mp4`, poster: `${P}/01.jpg` },
   { src: `${V}/02.mp4`, poster: `${P}/02.jpg` },

@@ -12,9 +12,34 @@ function asset(file: string): string {
   return encodeURI(`${BASE}/${file}`);
 }
 
-/** AI movie trailers shown in their own portfolio section. Newest clip can be prepended later. */
+const TRAILER = "/Movie trailer";
+
+function trailerAsset(file: string): string {
+  return encodeURI(`${TRAILER}/${file}`);
+}
+
+/** AI movie trailers. 01 O Drumo Bizo Iriba stays first. */
 export const MOVIE_TRAILER_AI_CLIPS: VideoAiClip[] = [
-  { id: "12", src: asset("12.mp4"), poster: asset("posters/12.webp") },
+  {
+    id: "o-drumo-bizo-iriba",
+    src: trailerAsset("o-drumo-bizo-iriba.mp4"),
+    poster: trailerAsset("posters/o-drumo-bizo-iriba.webp"),
+  },
+  {
+    id: "duplicate",
+    src: trailerAsset("duplicate.mp4"),
+    poster: trailerAsset("posters/duplicate.webp"),
+  },
+  {
+    id: "lombra-della-giungla",
+    src: trailerAsset("lombra-della-giungla.mp4"),
+    poster: trailerAsset("posters/lombra-della-giungla.webp"),
+  },
+  {
+    id: "lultima-chiamata",
+    src: encodeURI("/Video editing/lultima-chiamata.mp4"),
+    poster: encodeURI("/Video editing/posters/lultima-chiamata.webp"),
+  },
   { id: "13", src: asset("13.mp4"), poster: asset("posters/13.webp") },
   { id: "01", src: asset("01.mp4"), poster: asset("posters/01.webp") },
   { id: "02", src: asset("02.mp4"), poster: asset("posters/02.webp") },
