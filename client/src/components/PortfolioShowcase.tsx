@@ -12,7 +12,9 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import AiVideoClipGrid from "@/components/AiVideoClipGrid";
 import PortfolioImageGallery from "@/components/PortfolioImageGallery";
+import PortfolioVideoClipGrid from "@/components/PortfolioVideoClipGrid";
 import VideoEditingClipGrid from "@/components/VideoEditingClipGrid";
+import { MOVIE_TRAILER_AI_CLIPS } from "@/data/videoAiPortfolio";
 import { brandingGalleryByLang } from "@/data/brandingGallery";
 import { fotoKreiraneSaAiGalleryByLang } from "@/data/fotoKreiraneSaAiGallery";
 import type { PortfolioFilterId } from "@/lib/portfolioPageI18n";
@@ -178,6 +180,7 @@ export default function PortfolioShowcase() {
 
   const showWeb = filter === "all" || filter === "web";
   const showVideo = filter === "all" || filter === "video";
+  const showMovieTrailers = filter === "all" || filter === "video";
   const showGraphic = filter === "all" || filter === "graphic";
   const showUx = filter === "all";
 
@@ -367,6 +370,25 @@ export default function PortfolioShowcase() {
                   </a>
                 </ProjectCard>
               </div>
+            </CategoryBlock>
+          )}
+
+          {showMovieTrailers && (
+            <CategoryBlock
+              id="movie-trailer-ai"
+              icon={Clapperboard}
+              title={p.categories.movieTrailerAi.title}
+              intro={p.categories.movieTrailerAi.intro}
+            >
+              <p className="mb-2 text-sm leading-relaxed text-[var(--studio-muted)] md:text-base">
+                {p.categories.movieTrailerAi.tools}
+              </p>
+              <PortfolioVideoClipGrid
+                clips={MOVIE_TRAILER_AI_CLIPS}
+                clipAriaLabel={(index) =>
+                  p.categories.movieTrailerAi.clipAriaLabel.replace("{n}", String(index))
+                }
+              />
             </CategoryBlock>
           )}
 

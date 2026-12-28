@@ -25,6 +25,7 @@ export interface PortfolioPageCopy {
     video: { title: string; intro: string };
     videoEditing: { title: string; description: string; badge: string; cta: string; clipAriaLabel: string };
     aiVideo: { title: string; description: string; cta: string; clipAriaLabel: string };
+    movieTrailerAi: { title: string; intro: string; tools: string; clipAriaLabel: string };
     graphic: { title: string; intro: string };
     brandGraphics: { title: string; description: string };
     aiPhoto: { title: string; description: string };
@@ -82,6 +83,12 @@ const en: PortfolioPageCopy = {
         "Forward-looking AI video generation for commercials, social media and modern brand presentations.",
       cta: "Request AI video",
       clipAriaLabel: "AI-generated video clip {n}",
+    },
+    movieTrailerAi: {
+      title: "Movie trailers created with AI",
+      intro: "Cinematic trailers generated with AI and edited for a finished film look.",
+      tools: "Created with AI tools: Veo 3.1, Kling, Seedance 2.0. Edited in Adobe Premiere Pro.",
+      clipAriaLabel: "AI movie trailer {n}",
     },
     graphic: {
       title: "Graphic design & AI photo creation",
@@ -206,6 +213,12 @@ const de: PortfolioPageCopy = {
         "Zukunftsweisende KI-Video-Generierung für Werbespots, Social Media und moderne Markenpräsentationen.",
       cta: "KI-Video anfragen",
       clipAriaLabel: "KI-generierter Videoclip {n}",
+    },
+    movieTrailerAi: {
+      title: "Movie-Trailer mit KI",
+      intro: "Filmtrailer, die mit KI erzeugt und für einen fertigen Kino-Look geschnitten sind.",
+      tools: "Erstellt mit KI-Tools: Veo 3.1, Kling, Seedance 2.0. Schnitt mit Adobe Premiere Pro.",
+      clipAriaLabel: "KI-Movie-Trailer {n}",
     },
     graphic: {
       title: "Grafikdesign & KI-Fotokreation",

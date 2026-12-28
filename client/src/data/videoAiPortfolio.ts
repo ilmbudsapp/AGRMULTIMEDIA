@@ -12,11 +12,15 @@ function asset(file: string): string {
   return encodeURI(`${BASE}/${file}`);
 }
 
-export const VIDEO_AI_CLIPS: VideoAiClip[] = [
+/** AI movie trailers shown in their own portfolio section. Newest clip can be prepended later. */
+export const MOVIE_TRAILER_AI_CLIPS: VideoAiClip[] = [
   { id: "12", src: asset("12.mp4"), poster: asset("posters/12.webp") },
   { id: "13", src: asset("13.mp4"), poster: asset("posters/13.webp") },
   { id: "01", src: asset("01.mp4"), poster: asset("posters/01.webp") },
   { id: "02", src: asset("02.mp4"), poster: asset("posters/02.webp") },
+];
+
+export const VIDEO_AI_CLIPS: VideoAiClip[] = [
   { id: "03", src: asset("03.mp4"), poster: asset("posters/03.webp") },
   { id: "04", src: asset("04.mp4"), poster: asset("posters/04.webp") },
   { id: "05", src: asset("05.mp4"), poster: asset("posters/05.webp") },

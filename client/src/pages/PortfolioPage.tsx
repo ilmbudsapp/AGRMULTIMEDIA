@@ -7,8 +7,15 @@ export default function PortfolioPage() {
   useEffect(() => {
     const raw = window.location.hash.replace(/^#/, "");
     if (!raw) return;
+    let tries = 0;
     const scrollToHash = () => {
-      document.getElementById(raw)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const target = document.getElementById(raw);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      tries += 1;
+      if (tries < 20) window.setTimeout(scrollToHash, 150);
     };
     const id = window.setTimeout(scrollToHash, 200);
     return () => window.clearTimeout(id);
